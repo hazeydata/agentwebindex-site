@@ -35,28 +35,6 @@
   "prices_added": [],
   "prices_removed": [
    "$75"
-  ],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -2 +1,0 @@",
-   "-Introducing",
-   "@@ -4,2 +3,2 @@",
-   "-and our $75M Series B.",
-   "-Read the announcement \u2192",
-   "+is here. If it's on for your Firecrawl team, you already have it.",
-   "+See what's inside \u2192",
-   "@@ -12 +11 @@",
-   "-213.3K",
-   "+214K",
-   "@@ -677,2 +676,2 @@",
-   "-The easiest way to get",
-   "-data from the web",
-   "+Knowledge infrastructure to",
-   "+make your agents smarter.",
-   "@@ -696 +695 @@",
-   "-Browser Interaction",
-   "+Web Interaction API"
   ]
  }
 }
