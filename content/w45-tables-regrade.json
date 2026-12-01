@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-24T15:59:52+00:00",
+ "generated_at": "2026-11-30T16:25:51+00:00",
  "source": "run logs only (SPEC-bench \u00a74)",
  "tables": {
   "search": [
@@ -1373,6 +1373,211 @@
      "lower_bound_reason": "Apify platform usage (compute units per call) is not published and not counted",
      "na_reason": null,
      "display": "\u2265 $95.40 (lower bound)"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    }
+   },
+   {
+    "provider": "apify",
+    "set": "news_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+    "set_rows": 9,
+    "flags": [
+     "short week (n=9)",
+     "below minimum (n=9)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "canon-2026-11-23",
+    "attempted": {
+     "v": 9,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 9,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "0/9 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 29543.909,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Apify Free plan: '$5 to spend' monthly, no credit card (apify.com/pricing). RAG Web Browser charges per event plus Apify platform usage: at the Free plan $0.00348 per search, $0.00228 per fetched page and $0.000225 per Actor Start event, 8 events per start at the Actor's published 8192 MB (pricing page and public Actor record, read 2026-10-27). Units here are US cents of that $5.",
+    "cost_units_note": null,
+    "sample_note": "reduced sample: first 9 of 16 items in this set, to keep the provider inside its monthly cap (spec R44.2); not directly comparable with full-set rows",
+    "entry_tier_cost_per_1k": {
+     "v": 10.600000000000001,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "search"
+      }
+     ],
+     "tier": "Free plan per-event rate (AWI's plan)",
+     "lower_bound": true,
+     "lower_bound_reason": "Apify platform usage (compute units per call) is not published and not counted",
+     "na_reason": null,
+     "display": "\u2265 $10.60 (lower bound)"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": "inf",
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "search"
+      }
+     ],
+     "tier": "Free plan per-event rate (AWI's plan)",
+     "lower_bound": true,
+     "lower_bound_reason": "Apify platform usage (compute units per call) is not published and not counted",
+     "na_reason": null,
+     "display": "\u221e"
     },
     "volume_tier_cost_per_1k": {
      "v": null,
@@ -2889,6 +3094,259 @@
      "lower_bound_reason": null,
      "na_reason": null,
      "display": "$7.47"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    }
+   },
+   {
+    "provider": "exa",
+    "set": "news_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+    "set_rows": 16,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "canon-2026-11-23",
+    "attempted": {
+     "v": 16,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 13,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 3,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "13/16 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.8125,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 1240.4470000000001,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Starter: 'Free $10 credits every month ... No payment method required'. 1,428 = floor($10 / $7 per 1k Fast/Auto search); shared $10 pool with contents.",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 7.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "exa",
+       "category": "search"
+      }
+     ],
+     "tier": "Developer pay-as-you-go, Fast/Auto search (<=10 results)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$7.00"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 8.615384615384615,
+     "src": [
+      {
+       "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "exa",
+       "category": "search"
+      }
+     ],
+     "tier": "Developer pay-as-you-go, Fast/Auto search (<=10 results)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$8.62"
     },
     "volume_tier_cost_per_1k": {
      "v": null,
@@ -5126,6 +5584,313 @@
      "lower_bound_reason": null,
      "na_reason": null,
      "display": "$1.47"
+    }
+   },
+   {
+    "provider": "firecrawl",
+    "set": "news_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+    "set_rows": 16,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "canon-2026-11-23",
+    "attempted": {
+     "v": 16,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 9,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 7,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "9/16 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.5625,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 4151.1175,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "AWI's own ledger cap: 1,000 units a calendar month (sized on the public Free Plan, '1,000 credits / month ... no card', 500 searches or 1,000 pages); the account itself is on Standard (account_plan below), so this caps AWI's share, not the account",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 7.6,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "firecrawl",
+       "category": "search"
+      }
+     ],
+     "tier": "Hobby $19/month billed monthly (5,000 credits)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$7.60"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 13.511111111111111,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "firecrawl",
+       "category": "search"
+      }
+     ],
+     "tier": "Hobby $19/month billed monthly (5,000 credits)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$13.51"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": 1.198,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "firecrawl",
+       "category": "search"
+      }
+     ],
+     "tier": "Scale $599/month billed yearly (1,000,000 credits)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.20"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": 2.1297777777777775,
+     "src": [
+      {
+       "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "firecrawl",
+       "category": "search"
+      }
+     ],
+     "tier": "Scale $599/month billed yearly (1,000,000 credits)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$2.13"
     }
    },
    {
@@ -7509,6 +8274,313 @@
    },
    {
     "provider": "tavily",
+    "set": "news_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+    "set_rows": 16,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "canon-2026-11-23",
+    "attempted": {
+     "v": 16,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 7,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 9,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "7/16 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.4375,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 1365.7785,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Researcher: '1,000 API credits / month ... No credit card required'; resets the 1st of each month",
+    "cost_units_note": "cost uses 1 credit(s) per call as documented at https://docs.tavily.com/documentation/api-credits (checked 2026-10-24); the run log's billed_units held the runner's unverified guard",
+    "entry_tier_cost_per_1k": {
+     "v": 8.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tavily",
+       "category": "search"
+      }
+     ],
+     "tier": "Pay As You Go",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$8.00"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 18.285714285714285,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tavily",
+       "category": "search"
+      }
+     ],
+     "tier": "Pay As You Go",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$18.29"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": 7.5,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tavily",
+       "category": "search"
+      }
+     ],
+     "tier": "Project $30/month (4,000 credits; slider default)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$7.50"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": 17.142857142857142,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tavily",
+       "category": "search"
+      }
+     ],
+     "tier": "Project $30/month (4,000 credits; slider default)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$17.14"
+    }
+   },
+   {
+    "provider": "tavily",
     "set": "search_evergreen",
     "run_date": "2026-10-23",
     "set_sha": "6b488a955e0896d91fd0db99b1936c38721f79e68c02cef0589e70664874a527",
@@ -9648,6 +10720,259 @@
      "src": [
       {
        "file": "runs/2026-11-24/tinyfish/news_2026-48.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tinyfish",
+       "category": "search"
+      }
+     ],
+     "tier": "TinySearch free ($0.00 per request)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.00"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    }
+   },
+   {
+    "provider": "tinyfish",
+    "set": "news_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+    "set_rows": 16,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "canon-2026-11-23",
+    "attempted": {
+     "v": 16,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 12,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 4,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "12/16 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.75,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 2184.629,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Pricing page 2026-11-03: TinySearch Free, 30 requests/min, 500 requests/hour, $0.00 per request (was 12,000/day on 2026-10-26). units_per_month derived = 500/h x 24 x 28 (AWI convention, D3).",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 0.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tinyfish",
+       "category": "search"
+      }
+     ],
+     "tier": "TinySearch free ($0.00 per request)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.00"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 0.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
        "lines": [
         1,
         2,
@@ -13168,6 +14493,268 @@
     }
    },
    {
+    "provider": "apify",
+    "set": "newsfetch_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "e2ff493a216abd91f670d140527021721f41e45403bf72fa3f7b6f2fb2e51cfa",
+    "set_rows": 11,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "run-log",
+    "attempted": {
+     "v": 11,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 11,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "11/11 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 1.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 1535.625,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Same Apify Free plan '$5 to spend' pool as RAG Web Browser search (US cents). Web Fetch is pay per event with no platform usage: FREE tier fetch $0.0015 (successful fetches only) plus Actor Start $0.00005 (pricingInfos of the public Actor record, read 2026-10-26). Guard estimate 0.155 cents per call.",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 1.5500000000000005,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "browser"
+      }
+     ],
+     "tier": "Starter (Store BRONZE tier) per-event rate",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.55"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 1.5500000000000005,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "browser"
+      }
+     ],
+     "tier": "Starter (Store BRONZE tier) per-event rate",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.55"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": 1.033385,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "browser"
+      }
+     ],
+     "tier": "Store GOLD+ tier per-event rate",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.03"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": 1.033385,
+     "src": [
+      {
+       "file": "runs/2026-11-30/apify/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "apify",
+       "category": "browser"
+      }
+     ],
+     "tier": "Store GOLD+ tier per-event rate",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.03"
+    }
+   },
+   {
     "provider": "browserless",
     "set": "newsfetch_2026-42",
     "run_date": "2026-10-19",
@@ -14873,6 +16460,268 @@
     }
    },
    {
+    "provider": "browserless",
+    "set": "newsfetch_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "e2ff493a216abd91f670d140527021721f41e45403bf72fa3f7b6f2fb2e51cfa",
+    "set_rows": 11,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "run-log",
+    "attempted": {
+     "v": 11,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 11,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "11/11 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 1.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 1764.738,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Free: '1k units/month', 'No card required'; unit = up to 30 s per browser connection",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 1.25,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "browserless",
+       "category": "browser"
+      }
+     ],
+     "tier": "Prototyping $25/mo billed annually (20k units)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.25"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 1.25,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "browserless",
+       "category": "browser"
+      }
+     ],
+     "tier": "Prototyping $25/mo billed annually (20k units)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$1.25"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": 0.7000000000000001,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "browserless",
+       "category": "browser"
+      }
+     ],
+     "tier": "Scale $350/mo billed annually (500k units)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.70"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": 0.7000000000000001,
+     "src": [
+      {
+       "file": "runs/2026-11-30/browserless/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "browserless",
+       "category": "browser"
+      }
+     ],
+     "tier": "Scale $350/mo billed annually (500k units)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.70"
+    }
+   },
+   {
     "provider": "tinyfish",
     "set": "newsfetch_2026-45",
     "run_date": "2026-11-03",
@@ -15884,6 +17733,224 @@
      "na_reason": null,
      "display": "n/a"
     }
+   },
+   {
+    "provider": "tinyfish",
+    "set": "newsfetch_2026-49",
+    "run_date": "2026-11-30",
+    "set_sha": "e2ff493a216abd91f670d140527021721f41e45403bf72fa3f7b6f2fb2e51cfa",
+    "set_rows": 11,
+    "flags": [
+     "short week (n=16)",
+     "below minimum (n=16)"
+    ],
+    "mock": false,
+    "partial": false,
+    "grader_version": "run-log",
+    "attempted": {
+     "v": 11,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "passed": {
+     "v": 10,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "failed": {
+     "v": 1,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "rate_limited": {
+     "v": null,
+     "src": [],
+     "label": "rate-limited (free tier)",
+     "note": null
+    },
+    "timed_out": {
+     "v": null,
+     "src": [],
+     "note": null
+    },
+    "answered_display": "10/11 answered",
+    "skipped_tos": {
+     "count": 0,
+     "src": [],
+     "tos_reason": null
+    },
+    "success_rate": {
+     "v": 0.9090909090909091,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "p50_latency_ms": {
+     "v": 1570.545,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "free_quota_note": "Pricing page 2026-11-03: TinyFetch Free, 150 urls/min, 1,000 urls/day (counted per successful URL, resets 00:00 UTC per docs), 'No charge, no Wallet draw, and they keep working at a $0 balance'. units_per_month derived = 1,000/day x 28 (AWI convention, meta cycle 2026-10-26-tinyfish-scope D3). scrape and browser share this pool.",
+    "cost_units_note": null,
+    "entry_tier_cost_per_1k": {
+     "v": 0.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tinyfish",
+       "category": "browser"
+      }
+     ],
+     "tier": "TinyFetch free ($0.00 per url)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.00"
+    },
+    "entry_tier_cost_per_successful_1k": {
+     "v": 0.0,
+     "src": [
+      {
+       "file": "runs/2026-11-30/tinyfish/newsfetch_2026-49.jsonl",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "file": "bench/pricing.yaml",
+       "provider": "tinyfish",
+       "category": "browser"
+      }
+     ],
+     "tier": "TinyFetch free ($0.00 per url)",
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "$0.00"
+    },
+    "volume_tier_cost_per_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    },
+    "volume_tier_cost_per_successful_1k": {
+     "v": null,
+     "src": [],
+     "tier": null,
+     "lower_bound": false,
+     "lower_bound_reason": null,
+     "na_reason": null,
+     "display": "n/a"
+    }
    }
   ]
  },
@@ -16047,6 +18114,60 @@
     "src": [
      {
       "file": "runs/2026-11-16/apify/news_2026-47.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "provider": "apify",
+   "set": "news_2026-49",
+   "run_date": "2026-11-30",
+   "flags": [
+    "short week (n=9)",
+    "below minimum (n=9)"
+   ],
+   "n": 16,
+   "week": "2026-49",
+   "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+   "fresh_hit_at_10": {
+    "v": 0.0,
+    "src": [
+     {
+      "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    ]
+   },
+   "median_lag_h": {
+    "v": null,
+    "src": []
+   },
+   "censored_share": {
+    "v": 1.0,
+    "src": [
+     {
+      "file": "runs/2026-11-30/apify/news_2026-49.jsonl",
       "lines": [
        1,
        2,
@@ -16363,6 +18484,96 @@
        18,
        19,
        20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "provider": "exa",
+   "set": "news_2026-49",
+   "run_date": "2026-11-30",
+   "flags": [
+    "short week (n=16)",
+    "below minimum (n=16)"
+   ],
+   "n": 16,
+   "week": "2026-49",
+   "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+   "fresh_hit_at_10": {
+    "v": 0.9375,
+    "src": [
+     {
+      "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "median_lag_h": {
+    "v": 51.81111111111111,
+    "src": [
+     {
+      "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "censored_share": {
+    "v": 0.0625,
+    "src": [
+     {
+      "file": "runs/2026-11-30/exa/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
       ]
      }
     ]
@@ -16690,6 +18901,96 @@
    }
   },
   {
+   "provider": "firecrawl",
+   "set": "news_2026-49",
+   "run_date": "2026-11-30",
+   "flags": [
+    "short week (n=16)",
+    "below minimum (n=16)"
+   ],
+   "n": 16,
+   "week": "2026-49",
+   "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+   "fresh_hit_at_10": {
+    "v": 0.5625,
+    "src": [
+     {
+      "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "median_lag_h": {
+    "v": 54.23916666666667,
+    "src": [
+     {
+      "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "censored_share": {
+    "v": 0.4375,
+    "src": [
+     {
+      "file": "runs/2026-11-30/firecrawl/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   }
+  },
+  {
    "provider": "tavily",
    "set": "news_2026-42",
    "run_date": "2026-10-15",
@@ -16996,6 +19297,96 @@
    }
   },
   {
+   "provider": "tavily",
+   "set": "news_2026-49",
+   "run_date": "2026-11-30",
+   "flags": [
+    "short week (n=16)",
+    "below minimum (n=16)"
+   ],
+   "n": 16,
+   "week": "2026-49",
+   "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+   "fresh_hit_at_10": {
+    "v": 0.4375,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "median_lag_h": {
+    "v": 62.00888888888889,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "censored_share": {
+    "v": 0.5625,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tavily/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   }
+  },
+  {
    "provider": "tinyfish",
    "set": "news_2026-46",
    "run_date": "2026-11-09",
@@ -17206,6 +19597,96 @@
        18,
        19,
        20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "provider": "tinyfish",
+   "set": "news_2026-49",
+   "run_date": "2026-11-30",
+   "flags": [
+    "short week (n=16)",
+    "below minimum (n=16)"
+   ],
+   "n": 16,
+   "week": "2026-49",
+   "set_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+   "fresh_hit_at_10": {
+    "v": 0.9375,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "median_lag_h": {
+    "v": 51.89666666666667,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "censored_share": {
+    "v": 0.0625,
+    "src": [
+     {
+      "file": "runs/2026-11-30/tinyfish/news_2026-49.jsonl",
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
       ]
      }
     ]

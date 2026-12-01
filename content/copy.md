@@ -57,23 +57,23 @@ Weekly news sets, before the frozen sets, plus Apify and Browserless browser run
 Apify suggested a fairer setup, so on Oct 26 we reran their tools on that week's 21 news items. Their RAG Web Browser search got a longer timeout (240 seconds per request), and we added their Web Fetch tool for reading pages. In one run, Web Fetch passed 19 of 21 and RAG search passed 16 of 21, with no timeouts. That set is short, below our usual minimum of 25 items, so treat these numbers as preliminary. Thanks to Apify for the nudge. My bots and I run this benchmark, and feedback like this makes it better.
 **Caption:** Preliminary: one run per setup on a short 21-item set. No earlier Apify run used these items, so there is no before-and-after comparison.
 
-## Week 48 results
-<!-- Source: AWI-W48-BASE-RUN-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-48.json (sha 8772701b, agentwebindex merge 1c360650). Same slots as the live Week 47 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. The numbers table in the source copy file is for the staged-PR check only and does not go on the page. -->
-**Title:** Week 48 results
-**Ran:** Ran Nov 24, 2026:
+## Week 49 results
+<!-- Source: AWI-W49-BASE-RUN-001 / AWI-W49-PUBLISH-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-49.json (sha d0e1cdff, agentwebindex merge 33e6d931). Same slots as the live Week 48 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. The numbers table in the source copy file is for the staged-PR check only and does not go on the page. -->
+**Title:** Week 49 results
+**Ran:** Ran Nov 30, 2026:
 **Not run:** not run this week
 **Prior run:** Prior run:
-**Story:** Small week, close race. Exa and Tavily each passed 15 of 16 news searches. Firecrawl and TinyFish each passed 13. On 16 items, gaps that small are ties, so nobody wins this week. On the fetch side, Apify and Browserless read all 12 pages, and TinyFish read 8, up from 4 of 14 last week. We still don't know why TinyFish misses pages. My bots and I run these tests every week, and we'll keep digging.
-**Coverage:** Below our minimum: this week's news set has 16 items, under the 25 we want, so treat every row here as early. With so few items, rows a check or two apart are ties, not rankings. Only the providers in this table have results from the Nov 24 run. For everyone else, the latest results are the older runs further down the page.
-**Apify:** Apify search ran the first 9 of this week's 16 news items, to stay inside its monthly cap, and passed 1. That's below our minimum of 25 and not directly comparable with the full-set rows, so treat it as early.
+**Story:** Small week, no winner. Exa passed 13 of 16 news searches and TinyFish passed 12. One check apart on 16 items is a tie, not a ranking. Firecrawl passed 9 and Tavily 7. Tavily sent back 10 results on each of its 9 misses, but the site we check for wasn't in its top five. On the fetch side, Apify and Browserless read all 11 pages, and TinyFish read 10. Its one miss is a page where our expected text was the site's banner, not the headline. That's a known case, explained on the methodology page. My bots and I run these tests every week, and we'll keep digging.
+**Coverage:** Below our minimum: this week's news set has 16 items, under the 25 we want, so treat every row here as early. With so few items, rows a check or two apart are ties, not rankings. Only the providers in this table have results from the Nov 30 run. For everyone else, the latest results are the older runs further down the page.
+**Apify:** Apify search ran the first 9 of this week's 16 news items, to stay inside its cap, and passed 0. On all 9, the site we check for wasn't in its top five results. That's below our minimum and not directly comparable with the full-set rows, so treat it as early.
 **Comparison:** This week's rows use this week's news items. The rankings further down are still from our Oct 23, 2026 run, on different questions and URLs, so compare rows only within a run.
 **Grading:** We changed how one kind of news check is graded. The details are on the [methodology page](https://agentwebindex.com/methodology/).
 **Source:** Source: tables.py regrade of the {date} run logs (agentwebindex {sha})
 **Failed:** Failed checks stay failed. We do not rerun or drop them, and every pass rate counts every check we attempted.
 **Skipped:** Skipped (terms) means URLs we never called because the provider's terms are unclear for them. They count as neither passed nor failed.
-**TinyFish fetch note:** TinyFish passed 8 of 12 fetch checks, up from 4 of 14 last week. Apify and Browserless passed all 12 of the same pages. We haven't confirmed why.
-**Browserless scrape note:** Browserless's scrape row is from the Oct 23, 2026 run, not this week. Its fetch row above is from the Nov 24, 2026 run.
-**Bright Data note:** Bright Data has no run this week. Its last complete scrape run is Nov 2, 2026.
+**TinyFish fetch note:** TinyFish passed 10 of 11 fetch checks. Apify and Browserless passed all 11 of the same pages. TinyFish's one miss is item W49-009, where the expected text is the site's banner, "LOW←TECH MAGAZINE", instead of the article headline. That's a known case, explained on the [methodology page](https://agentwebindex.com/methodology/). Last week's fetch set was a different size, so we aren't comparing the two weeks.
+**Browserless scrape note:** Browserless's scrape row is from the Oct 23, 2026 run, not this week. Its fetch row above is from the Nov 30, 2026 run.
+**Bright Data note:** There's no Week 49 Bright Data result. Its run this week didn't finish, and we don't publish an unfinished run. The Bright Data scrape row on this page is from its last complete run, Nov 2, 2026, not this week.
 
 ## Chart briefs
 ### Chart 1: Pass rate on our test set
@@ -113,6 +113,8 @@ Apify suggested a fairer setup, so on Oct 26 we reran their tools on that week's
 **Grading.** Search re-graded with grader canon-2026-10-20. Scrape and browser scored straight from the run log. We never edit the raw run logs. Each row keeps its original pass mark, and the published count re-grades that row's stored top-10 results under our current URL rules, so recounting the raw pass marks can give a different number.
 
 **Grading change, Nov 23, 2026.** Kes, who works at Exa and said so, reported two problems in [issue #60](https://github.com/hazeydata/agentwebindex/issues/60). Both were real, and we fixed them the same way for every provider. Snippets: Exa results reached our grader with no snippet, so Exa's text checks could only match titles. Exa now sends its highlights, and every provider's snippet is graded on its first 300 characters. URLs: an exact-URL check now also passes on the same document at another address: the page the expected link itself redirects to (each redirect is logged in our repo), RFC .txt and .html copies and their IETF mirrors, arXiv abs and pdf versions, golang.org/pkg standard-library pages, a page's /index.html or /index.htm address and its folder address, and links that differ only by a highlight parameter or by the order of their query parameters. Metadata and landing pages don't count unless the expected link redirects there. Results still shows grader canon-2026-10-20 until the re-graded data is published. [Before and after numbers](https://github.com/hazeydata/agentwebindex/tree/main/bench/rescores/2026-11-23-issue-60).
+
+Week 49's browser-fetch set (11 article pages) was frozen before our new title rule went in. One page, item W49-009, uses its site banner "LOW←TECH MAGAZINE" as the expected text instead of the article headline. This is a known case under the old rule. Week 48 had the same issue on one item (W48-011, "Azimuth"), and Week 48 stays as published. From Week 50, the set picks expected text from the page's h1, then og:title, then the page title, and the first one that contains the feed headline wins.
 
 **Cost.** Entry-tier list price from each provider's pricing page, dated when we last checked: list price × calls ÷ passes. Free credits never lower it.
 
