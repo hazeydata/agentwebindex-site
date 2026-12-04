@@ -197,6 +197,74 @@ Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issue
 
 **SPON-PRICE:** Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issues) or email fred@hazeydata.ai.
 
+## Provider pages
+<!-- AWI-SITE-PROVIDER-PAGES-001: placeholders until Lindsay's text arrives. Do not reuse existing lines that mention the current week. -->
+**Title:** [[LINDSAY-PLACEHOLDER]]
+**Description:** [[LINDSAY-PLACEHOLDER]]
+**Kicker:** [[LINDSAY-PLACEHOLDER]]
+**Dataset name:** [[LINDSAY-PLACEHOLDER]]
+**Dataset description:** [[LINDSAY-PLACEHOLDER]]
+**Categories label:** [[LINDSAY-PLACEHOLDER]]
+**Status results:** [[LINDSAY-PLACEHOLDER]]
+**Status withheld:** [[LINDSAY-PLACEHOLDER]]
+**Status excluded:** [[LINDSAY-PLACEHOLDER]]
+**Status no_result:** [[LINDSAY-PLACEHOLDER]]
+**Results heading:** [[LINDSAY-PLACEHOLDER]]
+**No result:** [[LINDSAY-PLACEHOLDER]]
+**Excluded:** [[LINDSAY-PLACEHOLDER]]
+**Bright Data note:** [[LINDSAY-PLACEHOLDER]]
+**Price heading:** [[LINDSAY-PLACEHOLDER]]
+**Price last checked:** [[LINDSAY-PLACEHOLDER]]
+**Price source link:** [[LINDSAY-PLACEHOLDER]]
+**Snapshot label:** [[LINDSAY-PLACEHOLDER]]
+**Snapshot data link:** [[LINDSAY-PLACEHOLDER]]
+**Pricing page link:** [[LINDSAY-PLACEHOLDER]]
+**No snapshot:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion heading:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion provider label:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion reason label:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion quote label:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion terms label:** [[LINDSAY-PLACEHOLDER]]
+**Exclusion checked label:** [[LINDSAY-PLACEHOLDER]]
+**Weeks heading:** [[LINDSAY-PLACEHOLDER]]
+**Methodology link:** [[LINDSAY-PLACEHOLDER]]
+**Home crumb:** [[LINDSAY-PLACEHOLDER]]
+**Index title:** [[LINDSAY-PLACEHOLDER]]
+**Index description:** [[LINDSAY-PLACEHOLDER]]
+**Index kicker:** [[LINDSAY-PLACEHOLDER]]
+**Index heading:** [[LINDSAY-PLACEHOLDER]]
+
+## Week pages
+<!-- AWI-SITE-PROVIDER-PAGES-001: placeholders until Lindsay's text arrives. Do not reuse existing lines that mention the current week. -->
+**Title:** [[LINDSAY-PLACEHOLDER]]
+**Description:** [[LINDSAY-PLACEHOLDER]]
+**Kicker:** [[LINDSAY-PLACEHOLDER]]
+**Dataset name:** [[LINDSAY-PLACEHOLDER]]
+**Dataset description:** [[LINDSAY-PLACEHOLDER]]
+**Heading:** [[LINDSAY-PLACEHOLDER]]
+**Sets label:** [[LINDSAY-PLACEHOLDER]]
+**Run dates label:** [[LINDSAY-PLACEHOLDER]]
+**Rows heading:** [[LINDSAY-PLACEHOLDER]]
+**Comparison:** [[LINDSAY-PLACEHOLDER]]
+**Below minimum note:** [[LINDSAY-PLACEHOLDER]]
+**Not run:** [[LINDSAY-PLACEHOLDER]]
+**Excluded:** [[LINDSAY-PLACEHOLDER]]
+**Providers heading:** [[LINDSAY-PLACEHOLDER]]
+**Previous:** [[LINDSAY-PLACEHOLDER]]
+**Next:** [[LINDSAY-PLACEHOLDER]]
+**Methodology link:** [[LINDSAY-PLACEHOLDER]]
+**Home crumb:** [[LINDSAY-PLACEHOLDER]]
+**Index title:** [[LINDSAY-PLACEHOLDER]]
+**Index description:** [[LINDSAY-PLACEHOLDER]]
+**Index kicker:** [[LINDSAY-PLACEHOLDER]]
+**Index heading:** [[LINDSAY-PLACEHOLDER]]
+**Index sets label:** [[LINDSAY-PLACEHOLDER]]
+
+## Footer links
+<!-- AWI-SITE-PROVIDER-PAGES-001: footer link labels under About; placeholders until Lindsay's text arrives. -->
+**Providers:** [[LINDSAY-PLACEHOLDER]]
+**Weeks:** [[LINDSAY-PLACEHOLDER]]
+
 ## Notes: layout review (screens/index.html and layout-spec.md @ 0dbe561)
 - Row sub-label, Exa: "search · 100 evergreen questions" OK.
 - Row sub-label, Tavily: "search · 100 evergreen questions" OK.

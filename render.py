@@ -390,6 +390,17 @@ def w45_cells(ctx, cat, i, r):
             ("Flags", f"{p}.flags", e(flags))]
 
 
+def w45_tr(pid, cells):
+    """One <tr> from w45_cells output (shared by #latest-week and the provider and week pages)."""
+    first = cells[0]
+    tds = "".join(f'<td data-label="{e(c)}" data-src="{e(s)}"{' class="mono num"' if c in W45_NUM else "" if c in ("Category", "Flags") else ' class="mono"'}>{h}</td>' for c, s, h in cells[1:])
+    return f'<tr data-provider="{e(pid)}"><th scope="row" data-label="{first[0]}" data-src="{e(first[1])}">{first[2]}</th>{tds}</tr>'
+
+
+def w45_head():
+    return "".join(f'<th scope="col"{' class="num"' if c in W45_NUM else ""}>{e(c)}</th>' for c in W45_COLS)
+
+
 def section_w45(ctx):
     """Week 45 results (AWI-W45-PUBLISH-001; no latency column: AC19 keeps latency off Results): every number from content/w45-tables-regrade.json; coverage said plainly in copy."""
     d = ctx.doc
@@ -405,16 +416,12 @@ def section_w45(ctx):
     day = next((r["run_date"] for _, _, r in rows if r["run_date"] == meta["run_date"]), "")
     body = []
     for cat, i, r in rows:
-        cells = w45_cells(ctx, cat, i, r)
-        first = cells[0]
-        mono = ' class="mono"'
-        tds = "".join(f'<td data-label="{e(c)}" data-src="{e(s)}"{' class="mono num"' if c in W45_NUM else "" if c in ("Category", "Flags") else mono}>{h}</td>' for c, s, h in cells[1:])
-        body.append(f'<tr data-provider="{e(r["provider"])}"><th scope="row" data-label="{first[0]}" data-src="{e(first[1])}">{first[2]}</th>{tds}</tr>')
+        body.append(w45_tr(r["provider"], w45_cells(ctx, cat, i, r)))
         if r["provider"] == "tinyfish" and cat == "browser":   # AWI-TINYFISH-001: misses note next to the TinyFish fetch row (copy.md)
             body.append(f'<tr class="row-note"><td colspan="{len(W45_COLS)}"><p class="lcopy" data-copy="tinyfish-fetch-note">{inline(d.field("Week 49 results", "TinyFish fetch note"))}</p></td></tr>')   # W49 note carries a methodology link, so inline() not e()
         if r["provider"] == "browserless" and cat == "scrape":   # W49: the Oct 23 scrape row, dated on its own row (copy.md "Browserless scrape note")
             body.append(f'<tr class="row-note"><td colspan="{len(W45_COLS)}"><p class="lcopy" data-copy="browserless-scrape-note">{e(d.field("Week 49 results", "Browserless scrape note"))}</p></td></tr>')
-    head = "".join(f'<th scope="col"{' class="num"' if c in W45_COLS and c in W45_NUM else ""}>{e(c)}</th>' for c in W45_COLS)
+    head = w45_head()
     meta, _ = w45_doc(ctx)
     ran_ids = {r["provider"] for _, _, r in rows}
     not_run = "".join(f'<p class="lcopy" data-copy="not-run"><span data-src="not_run">{e(nm)}</span>: {e(d.field("Week 49 results", "Not run"))}</p>'
@@ -463,7 +470,16 @@ APIFY_ALLOW = (
     ("/", "details", r'<details id="earlier-runs"[^>]*>', None, 3),       # Oct 19/20 runs
     ("/", "details", r'<details id="every-row"[^>]*>', None, 4),          # Oct 19/20 rows
     ("/methodology/", "div", r'<div[^>]* id="limits"[^>]*>', None, 1),         # "Four providers have rows"
-    ("/prices/", "div", r'<div class="row price-row"[^>]*data-provider="apify"[^>]*>', ("div", "price-rows"), 4),
+    ("/prices/", "div", r'<div class="row price-row"[^>]*data-provider="apify"[^>]*>', ("div", "price-rows"), 5),
+    ("/providers/apify/", "html", r'<html[^>]*>', None, 46),
+    ("/providers/", "html", r'<html[^>]*>', None, 2),
+    ("/weeks/2026-42/", "html", r'<html[^>]*>', None, 5),
+    ("/weeks/2026-43/", "html", r'<html[^>]*>', None, 5),
+    ("/weeks/2026-45/", "html", r'<html[^>]*>', None, 2),
+    ("/weeks/2026-46/", "html", r'<html[^>]*>', None, 2),
+    ("/weeks/2026-47/", "html", r'<html[^>]*>', None, 8),
+    ("/weeks/2026-48/", "html", r'<html[^>]*>', None, 8),
+    ("/weeks/2026-49/", "html", r'<html[^>]*>', None, 8),
 )
 
 
@@ -604,7 +620,7 @@ def prices_body(ctx):
     for r in P.price_rows(ctx.pricing, ctx.latest, ctx.providers):
         sub = f'<span class="sub">{e(r["tier_name"])}</span>' if r.get("tier_name") else ""
         rows.append(f'<div class="row price-row" role="listitem" data-provider="{e(r["provider"])}">'
-                    f'<div class="who"><b>{e(r["name"])}</b> <span>{e(r["category"])}</span></div>'
+                    f'<div class="who"><b><a href="/providers/{e(r["provider"])}/">{e(r["name"])}</a></b> <span>{e(r["category"])}</span></div>'
                     f'<div class="mono price">{e(r["price_display"])}{sub}</div>'
                     f'<div class="mono checked">Last checked <time datetime="{e(r["checked_at"])}">{e(r["checked_at"])}</time> · '
                     f'<a href="{e(r["source_url"])}">pricing page</a></div></div>')
@@ -712,7 +728,8 @@ def nav_html(path):
 def footer_html(ctx):
     d = ctx.doc
     foot = next(l.strip() for l in d.lines("Footer") if l.strip())
-    pages = [("/disclosures/", "Disclosures"), ("/sponsors/", "Sponsors"), ("/newsletter/", "Newsletter"), ("/tell-us/", "Tell us")]
+    pages = [("/disclosures/", "Disclosures"), ("/sponsors/", "Sponsors"), ("/newsletter/", "Newsletter"), ("/tell-us/", "Tell us"),
+             ("/providers/", e(d.field("Footer links", "Providers"))), ("/weeks/", e(d.field("Footer links", "Weeks")))]
     agents = [("/data/benchmarks/latest.json", "latest.json"), ("/data/prices/index.json", "prices"), ("/llms.txt", "llms.txt")]
     li = lambda xs: "".join(f'<li><a href="{u}">{n}</a></li>' for u, n in xs)
     return ('<footer class="site-footer"><div class="wrap">'

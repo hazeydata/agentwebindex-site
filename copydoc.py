@@ -20,7 +20,7 @@ class Doc:
 
     def lines(self, prefix, sub=None):
         """Lines of the section whose heading starts with `prefix` (and, if given, its '### ' subsection `sub`)."""
-        hits = [ls for t, ls in self.secs if t.startswith(prefix)]
+        hits = [ls for t, ls in self.secs if t == prefix] or [ls for t, ls in self.secs if t.startswith(prefix)]
         if len(hits) != 1:
             raise KeyError(f"copy.md: expected one section starting {prefix!r}, found {len(hits)}")
         ls = hits[0]
