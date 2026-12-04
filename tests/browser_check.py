@@ -17,6 +17,7 @@ D = R / "dist"
 CHROME = shutil.which("google-chrome") or "/usr/bin/google-chrome"
 PINS = json.loads((R / "pins.json").read_text())
 PAGES = ["/", "/prices/", "/methodology/", "/data/", "/disclosures/", "/sponsors/", "/newsletter/", "/tell-us/"]
+PAGES += ["/providers/", "/providers/apify/", "/providers/brave/", "/providers/keenable/", "/weeks/", "/weeks/2026-45/", "/weeks/2026-49/"]
 CHARTS = {"chart-pass-rate": "pass-rate", "chart-cost": "cost-per-success"}
 sys.path.insert(0, str(R))
 import copydoc  # noqa: E402
@@ -364,7 +365,7 @@ def check_readability(cdp, base, shots, errs):
             open_page(cdp, base, p, w, h, "dark")
             time.sleep(0.4)
             shot = cdp.call("Page.captureScreenshot", format="png", captureBeyondViewport=True)
-            name = ("index" if p == "/" else p.strip("/")) + f"-{w}.png"
+            name = ("index" if p == "/" else p.strip("/").replace("/", "-")) + f"-{w}.png"
             (shots / name).write_bytes(base64.b64decode(shot["data"]))
 
 

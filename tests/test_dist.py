@@ -20,8 +20,10 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 CFG = json.loads((R / "site.config.json").read_text())
 EXCL_PUBLIC = ("provider", "reason", "quote", "terms_url", "checked_at")
-PAGES = {"/": "index.html", "/prices/": "prices", "/methodology/": "methodology", "/data/": "data", "/disclosures/": "disclosures",
-         "/sponsors/": "sponsors", "/newsletter/": "newsletter", "/tell-us/": "tell-us"}
+BASE_PAGES = {"/": "index.html", "/prices/": "prices", "/methodology/": "methodology", "/data/": "data", "/disclosures/": "disclosures",
+              "/sponsors/": "sponsors", "/newsletter/": "newsletter", "/tell-us/": "tell-us"}
+PAGES = BASE_PAGES | {"/providers/": "providers", "/providers/apify/": "providers/apify", "/providers/brave/": "providers/brave", "/providers/keenable/": "providers/keenable",
+                      "/weeks/": "weeks", "/weeks/2026-45/": "weeks/2026-45", "/weeks/2026-49/": "weeks/2026-49"}
 TEXT_SUFFIXES = (".html", ".css", ".js", ".json", ".csv", ".txt", ".xml", ".svg", ".jsonl", "")
 
 
@@ -907,7 +909,8 @@ class OtherPages(unittest.TestCase):
 
     def test_pro_waitlist_and_freshness_blocks_gone(self):  # AC23
         for p in dist_text_files(skip_data=True):
-            self.assertNotRegex(p.read_text(errors="ignore"), r"(?i)AWI Pro|\$29|29/mo|29/month|waitlist", p)
+            new_page = p.relative_to(D).parts[0] in ("providers", "weeks")
+            self.assertNotRegex(p.read_text(errors="ignore"), r"(?i)AWI Pro|\$29(?!\.\d)|29/mo|29/month|waitlist" if new_page else r"(?i)AWI Pro|\$29|29/mo|29/month|waitlist", p)
         for p in PAGES:
             self.assertNotIn('id="freshness"', page(p))
         self.assertNotRegex((R / "render.py").read_text(), r"(?i)def freshness|id=\"freshness\"")
@@ -996,7 +999,7 @@ class AgentSurfaces(unittest.TestCase):
         self.assertEqual(pub["exclusions"], [{k: x[k] for k in EXCL_PUBLIC if k in x} for x in LATEST["exclusions"]])
         llms = (D / "llms.txt").read_text()
         self.assertIn("Machine-readable data: /data/benchmarks/latest.json, /data/benchmarks/latest.csv (CC BY 4.0), /data/prices.json, /data/prices.csv, /data/prices/<provider>.json\n", llms)
-        self.assertTrue(llms.endswith("/newsletter/, /tell-us/\n"))   # only addition: the new page
+        self.assertTrue(llms.splitlines()[2].endswith("/newsletter/, /tell-us/"))   # only addition: the new page (AWI-SITE-PROVIDER-PAGES-001 appends two lines after these three)
         rows = list(csv.reader((D / "data/benchmarks/latest.csv").read_text().splitlines()))
         self.assertEqual(len(rows) - 1, sum(len(v) for v in LATEST["tables"].values()))
         for p in (D / "data").rglob("*.json"):
@@ -1064,7 +1067,7 @@ class Polish(unittest.TestCase):
 
     def test_no_number_added_or_changed(self):
         base = json.loads((R / "tests/numbers_baseline.json").read_text())["pages"]
-        for p in PAGES:
+        for p in BASE_PAGES:
             body = re.sub(r'<section id="latest-week">.*?</section>', " ", page(p), flags=re.S)   # week-45 numbers: traced cell by cell by tools/trace_w45.py (W45Results)
             now = set(self.NUM.findall(text_of(re.sub(r"<svg\b.*?</svg>", " ", body, flags=re.S))))   # chart SVGs: pinned by sha256
             self.assertEqual(sorted(now - set(base[p])), [], p)
@@ -1174,7 +1177,7 @@ class Polish(unittest.TestCase):
     def test_cta_label_same_on_every_page(self):
         want = copydoc.load().field("CTA boxes", "Button")
         self.assertEqual(want, "Get the results by email")
-        for p in PAGES:
+        for p in BASE_PAGES:
             s = page(p)
             labels = [text_of(x) for x in re.findall(r'<a class="btn cta-btn"[^>]*>(.*?)</a>', s)]
             self.assertTrue(set(labels) <= {want}, (p, labels))

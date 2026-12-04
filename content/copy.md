@@ -197,6 +197,76 @@ Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issue
 
 **SPON-PRICE:** Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issues) or email fred@hazeydata.ai.
 
+## Provider pages
+<!-- New provider-page strings. Week-neutral: do not reuse lines that mention the current week. The date after the Bright Data note is appended by the build from the withheld run date. -->
+**Title:** results
+**Description:** Pass rates and costs from our logged runs, when we have them.
+**Kicker:** Provider
+**Dataset name:** run results on AgentWebIndex
+**Dataset description:** pass rates and costs from our logged runs
+**Categories label:** Categories:
+**Status results:** Published results
+**Status withheld:** Score withheld
+**Status excluded:** Excluded under its terms
+**Status no_result:** No published results
+**Results heading:** Results
+**No result:** No result
+**Excluded:** Excluded
+**Bright Data note:** No published score. Last complete scrape run:
+**Price heading:** Price
+**Price last checked:** Last checked
+**Price source link:** Pricing page
+**Snapshot label:** Saved snapshot
+**Snapshot data link:** JSON
+**Pricing page link:** Pricing page
+**No snapshot:** No saved price snapshot.
+**Exclusion heading:** Why this provider is excluded
+**Exclusion provider label:** Provider
+**Exclusion reason label:** Reason
+**Exclusion quote label:** Quote from the terms
+**Exclusion terms label:** Terms
+**Exclusion checked label:** Checked
+**Weeks heading:** Weeks with a run
+**Methodology link:** How we test
+**Home crumb:** Results
+**Index title:** Providers
+**Index description:** The providers we list, and whether each has published results.
+**Index kicker:** Browse
+**Index heading:** Providers
+
+## Week pages
+<!-- New week-page strings. Week-neutral: do not reuse lines that mention the current week. Show Not run only when the data confirms no run that week, and Withheld only when it confirms a run with the score withheld. When the data can't tell, use Unknown status. -->
+**Title:** results
+**Description:** Pass rates and costs from that week's news set.
+**Kicker:** Weekly run
+**Dataset name:** news-set results on AgentWebIndex
+**Dataset description:** pass rates and costs from our logged news-set runs
+**Heading:** Week
+**Sets label:** Sets:
+**Run dates label:** Run dates:
+**Rows heading:** Results
+**Comparison:** Compare rows only within this run. Other weeks use different questions and URLs.
+**Below minimum note:** Below our minimum. Treat every row as early. Rows a check or two apart are ties, not rankings.
+**Not run:** Not run
+**Withheld:** Ran, score withheld
+**Unknown status:** No published score
+**Not run heading:** Providers without a published score
+**Excluded:** Excluded under its terms
+**Providers heading:** Providers in this run
+**Previous:** Previous
+**Next:** Next
+**Methodology link:** How we test
+**Home crumb:** Results
+**Index title:** Weeks
+**Index description:** Each weekly news-set run.
+**Index kicker:** Browse
+**Index heading:** Weeks
+**Index sets label:** Sets:
+
+## Footer links
+<!-- Footer link labels under About. -->
+**Providers:** Providers
+**Weeks:** Weeks
 ## Notes: layout review (screens/index.html and layout-spec.md @ 0dbe561)
 - Row sub-label, Exa: "search · 100 evergreen questions" OK.
 - Row sub-label, Tavily: "search · 100 evergreen questions" OK.

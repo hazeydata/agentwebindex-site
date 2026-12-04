@@ -1,0 +1,4 @@
+{
+  "_doc": "Week-scoped provider status confirmed by run records; absent means unknown.",
+  "week_status": []
+}

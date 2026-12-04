@@ -12,7 +12,7 @@ import csv, html, json, re, shutil, sys
 from pathlib import Path
 R=Path(__file__).resolve().parent; S=R/"src"; D=R/"dist"
 sys.path.insert(0,str(R))
-import copydoc, pins as pinmod, prices as P, render
+import copydoc, pages as pagemod, pins as pinmod, prices as P, render
 errs=pinmod.check(R)
 if errs:
     sys.exit("build failed: pin check\n  "+"\n  ".join(errs))
@@ -100,7 +100,7 @@ layout=(S/"_layout.html").read_text(); pages=[]
 ctx=type("Ctx",(),{})()
 ctx.latest=json.loads((R/"data/benchmarks/latest.json").read_text()); ctx.pricing=P.load_pricing(PRICING)
 ctx.providers=json.loads(PROVIDERS.read_text())["providers"]; ctx.doc=copydoc.load(); ctx.alt=copydoc.alt_texts()
-ctx.pins=PINS; ctx.signup_form=signup_form; ctx.charts=S/"charts"; ctx.content=R/"content"
+ctx.pins=PINS; ctx.exclusion_public=EXCLUSION_PUBLIC; ctx.site_url=SITE_URL; ctx.signup_form=signup_form; ctx.charts=S/"charts"; ctx.content=R/"content"
 SLOTS=render.slots(ctx); META=render.page_meta(ctx); FOOTER=render.footer_html(ctx)
 for f in sorted(S.glob("*.html")):
     if f.name.startswith("_"): continue
@@ -120,6 +120,12 @@ for f in sorted(S.glob("*.html")):
         claims=render.outside_w45_claims(page)
         if claims: sys.exit(f"build failed: 'this week' outside the week-47 section on {url}: {claims[:3]}")   # Kitty t3 G6
         out.write_text(page)
+for path,title,desc,body,ld in pagemod.pages(ctx):
+    pages.append(path); out=D/path.strip("/")/"index.html"; out.parent.mkdir(parents=True,exist_ok=True)
+    page=layout.replace("{{title}}",html.escape(title)).replace("{{head}}",page_head(title,desc,path)+pagemod.ld_script(ld)).replace("{{nav}}",render.nav_html(path)).replace("{{footer}}",FOOTER).replace("{{body}}",body)
+    dups=render.duplicate_ids(page)
+    if dups: sys.exit(f"build failed: duplicate id attributes on {path}: {dups[:10]}")
+    out.write_text(page)
 pages.sort(key=lambda p:(p!="/",p))
 (D/"robots.txt").write_text("User-agent: *\nAllow: /\n"+"".join(f"Allow: {p}\n" for p in pages if p!="/")+f"Sitemap: {SITE_URL}/sitemap.xml\n")
 (D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE_URL}{p}</loc></url>\n" for p in pages)+"</urlset>\n")
@@ -147,7 +153,9 @@ def public_bench():
     p.write_text(json.dumps(d,indent=1))
 public_bench()
 n=price_exports(); nb=bench_csv()
-(D/"llms.txt").write_text("# AgentWebIndex\nMachine-readable data: /data/benchmarks/latest.json, /data/benchmarks/latest.csv (CC BY 4.0), /data/prices.json, /data/prices.csv, /data/prices/<provider>.json\nPages: /, /prices/, /methodology/, /data/, /sponsors/, /disclosures/, /newsletter/, /tell-us/\n")
+(D/"llms.txt").write_text("# AgentWebIndex\nMachine-readable data: /data/benchmarks/latest.json, /data/benchmarks/latest.csv (CC BY 4.0), /data/prices.json, /data/prices.csv, /data/prices/<provider>.json\nPages: /, /prices/, /methodology/, /data/, /sponsors/, /disclosures/, /newsletter/, /tell-us/\n"
+                              f"Provider pages: /providers/ and /providers/<id>/ for {', '.join(sorted(p['id'] for p in pagemod.page_providers(ctx)))}\n"
+                              f"Week pages: /weeks/ and /weeks/<yyyy-ww>/ for {', '.join(sorted(pagemod.weeks(ctx),reverse=True))}\n")
 for f in sorted(D.rglob("*.html")):   # Kitty t4: every built page, including ones made outside the page loop
     rel=f.parent.relative_to(D).as_posix(); path="/" if rel in (".","results") else f"/{rel}/"; page=f.read_text()   # /results/ is home content
     bad=render.apify_outside_allowlist(page,path)+render.outside_w45_claims(page)
