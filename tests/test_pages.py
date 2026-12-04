@@ -474,7 +474,7 @@ class Guards(unittest.TestCase):
             m = re.sub(r'<div class="tablewrap">.*?</div></div>', " ", m, flags=re.S)
             m = re.sub(r'<span data-src="[^"]*">.*?</span>|<time [^>]*>.*?</time>|<a [^>]*>.*?</a>', " ", m, flags=re.S)
             left = text(m)
-            for s in sec:
+            for s in sorted(sec, key=len, reverse=True):
                 left = left.replace(s, " ")
             self.assertEqual(re.sub(r"[\s·:,]|n=", "", left), "", (w, left))
 
@@ -486,9 +486,80 @@ class Guards(unittest.TestCase):
         for sec in ("Provider pages", "Week pages"):
             self.assertFalse([l for l in DOC.lines(sec) if re.search(r"(?i)this week", l)])
 
+
+    def test_week_status_empty_file_is_unknown(self):
+        unknown = DOC.field("Week pages", "Unknown status")
+        excluded = DOC.field("Week pages", "Excluded")
+        heading = DOC.field("Week pages", "Not run heading")
+        not_run = DOC.field("Week pages", "Not run")
+        withheld = DOC.field("Week pages", "Withheld")
+        self.assertEqual(unknown, "No published score")
+        self.assertNotRegex(unknown, r"(?i)this week")
+        for w in week_plan():
+            s = page(f"/weeks/{w}/")
+            self.assertIn(f'<h2>{heading}</h2><ul class="not-run">', s)
+            items = re.findall(r'<ul class="not-run">(.*?)</ul>', s, re.S)
+            self.assertEqual(len(items), 1, w)
+            lis = [text(li) for li in re.findall(r"<li[^>]*>.*?</li>", items[0], re.S)]
+            suffixes = [x.split(":", 1)[1].strip() for x in lis]
+            self.assertTrue(suffixes, w)
+            self.assertTrue(all(x in (unknown, excluded) for x in suffixes), (w, suffixes))
+            self.assertIn(excluded, suffixes)
+            self.assertIn(unknown, suffixes)
+            self.assertNotIn(not_run, suffixes)
+            self.assertNotIn(withheld, suffixes)
+            self.assertIn("Bright Data Web Unlocker : " + unknown, lis)
+            self.assertNotIn(not_run, text(items[0]))
+            self.assertNotIn(withheld, text(items[0]))
+
+    def test_week_status_entries_select_labels(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "site"
+            copy_tree(root)
+            (root / "content/week-status.json").write_text(json.dumps({
+                "_doc": "test",
+                "week_status": [
+                    {"provider": "keenable", "week": "2026-49", "status": "not_run"},
+                    {"provider": "brightdata", "week": "2026-49", "status": "withheld"},
+                ],
+            }))
+            r = build_in(root)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            s = (root / "dist/weeks/2026-49/index.html").read_text()
+            items = re.search(r'<ul class="not-run">(.*?)</ul>', s, re.S).group(1)
+            got = {text(li).split(":", 1)[0].strip(): text(li).split(":", 1)[1].strip() for li in re.findall(r"<li[^>]*>.*?</li>", items, re.S)}
+            self.assertEqual(got["Keenable"], DOC.field("Week pages", "Not run"))
+            self.assertEqual(got["Bright Data Web Unlocker"], DOC.field("Week pages", "Withheld"))
+            self.assertEqual(got["Brave Search API"], DOC.field("Week pages", "Excluded"))
+            self.assertEqual(got["Hyperbrowser"], DOC.field("Week pages", "Unknown status"))
+
+    def test_week_status_bad_entry_fails_the_build(self):
+        good = {"provider": "keenable", "week": "2026-49", "status": "not_run"}
+        cases = [
+            {"provider": "no-such", "week": "2026-49", "status": "not_run"},
+            {"provider": "keenable", "week": "2026-49", "status": "maybe"},
+            {"provider": "keenable", "week": "2026-44", "status": "not_run"},
+            {"provider": "exa", "week": "2026-49", "status": "withheld"},
+        ]
+        for bad in cases:
+            with self.subTest(bad=bad), tempfile.TemporaryDirectory() as d:
+                root = Path(d) / "site"
+                copy_tree(root)
+                (root / "content/week-status.json").write_text(json.dumps({"_doc": "test", "week_status": [bad]}))
+                r = build_in(root)
+                self.assertNotEqual(r.returncode, 0, bad)
+                self.assertIn("week-status.json", r.stdout + r.stderr)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "site"
+            copy_tree(root)
+            (root / "content/week-status.json").write_text(json.dumps({"_doc": "test", "week_status": [good, good]}))
+            r = build_in(root)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("week-status.json", r.stdout + r.stderr)
+
     def test_ac28_readme(self):
         s = (R / "README.md").read_text()
-        for want in ("Provider and week pages", "pages.py", "R1", "R2", "R3", "/providers/", "/weeks/", "APIFY_ALLOW", "Provider pages", "Week pages", "Footer links", "tests/test_pages.py"):
+        for want in ("Provider and week pages", "pages.py", "R1", "R2", "R3", "/providers/", "/weeks/", "APIFY_ALLOW", "Provider pages", "Week pages", "Footer links", "tests/test_pages.py", "week-status.json", "Unknown status"):
             self.assertIn(want, s, want)
 
 

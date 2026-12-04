@@ -324,3 +324,58 @@ h1 { font-size: 2.25rem; line-height: 44px; } h2 { font-size: 1.75rem; line-heig
 
 /* AWI-W45-PUBLISH-001: label on the older weekly tables (Lucille 2 ruling) */
 .prior-run { font-weight: 600; margin: 0 0 8px; }
+
+/* AWI-SITE-PROVIDER-PAGES-001 AC24 layout (provider and week pages) */
+.dt td.num, .dt th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 927.98px) {
+  .dt td.num, .dt th.num { text-align: left; }
+  #results .dt tr, #rows .dt tr { padding: var(--s1) 0; }
+  #results .dt th, #results .dt td, #rows .dt th, #rows .dt td {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 42%) minmax(0, 1fr);
+    column-gap: var(--s1);
+    align-items: baseline;
+    padding: 6px 0;
+  }
+  #results .dt td::before, #results .dt th[data-label]::before,
+  #rows .dt td::before, #rows .dt th[data-label]::before { content: attr(data-label); color: var(--muted); }
+  #results .dt td.num, #results .dt th.num, #rows .dt td.num, #rows .dt th.num { text-align: left; }
+  #results .dt th[data-label="Provider"] { display: none; }
+}
+@media (min-width: 928px) {
+  /* nowrap only short fields; cost cells may include "≥ $n (lower bound)" and must be allowed to wrap at spaces */
+  #results .dt th[scope="row"], #rows .dt th[scope="row"],
+  #results .dt [data-label="Set"], #rows .dt [data-label="Set"],
+  #results .dt [data-label="Run date"], #rows .dt [data-label="Run date"],
+  #results .dt [data-label="Passed / checks"], #rows .dt [data-label="Passed / checks"],
+  #results .dt [data-label="Failed / checks"], #rows .dt [data-label="Failed / checks"],
+  #results .dt [data-label="Pass rate"], #rows .dt [data-label="Pass rate"],
+  #results .dt [data-label="Skipped (terms)"], #rows .dt [data-label="Skipped (terms)"] { white-space: nowrap; }
+}
+
+#price .price { font: 600 var(--fs1)/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+#price .checked { white-space: normal; }
+
+#exclusion dl { margin-top: var(--s1); }
+#exclusion dt { color: var(--muted); font-size: var(--fs-1); margin-top: var(--s2); }
+#exclusion dt:first-child { margin-top: 0; }
+#exclusion dd { margin: var(--s-1) 0 0; overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  #exclusion dl { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--s2); row-gap: var(--s2); }
+  #exclusion dt, #exclusion dd { margin: 0; }
+}
+
+#listing { list-style: none; padding: 0; }
+#listing li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--s1); margin-top: 0; padding: 0; border-top: 1px solid var(--line); }
+#listing li:first-child { border-top: 0; }
+#listing li + li { margin-top: 0; }
+#listing a { display: inline-flex; align-items: center; min-height: var(--hit); }
+#listing [data-status] { color: var(--muted); font-size: var(--fs-1); }
+
+ul.not-run { list-style: none; padding: 0; }
+ul.not-run li { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s0); }
+ul.not-run li + li { margin-top: 0; }
+ul.not-run a { display: inline-flex; align-items: center; min-height: var(--hit); }
+
+.week-nav { display: flex; flex-wrap: wrap; gap: var(--s0) var(--s2); margin-top: var(--s2); }
+.week-nav a { display: inline-flex; align-items: center; min-height: var(--hit); }

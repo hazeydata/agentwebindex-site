@@ -79,6 +79,23 @@ def week_rows(ctx, week):
     return sorted(weeks(ctx)[week], key=lambda x: (P.CATS.index(x["cat"]), nm.get(x["key"][1], x["key"][1]).lower(), x["key"][1], x["key"][2]))
 
 
+def week_status(ctx):
+    """{(provider, week): status} from content/week-status.json. Fails the build on an unknown provider or week, a bad or repeated entry, or a provider with a visible row that week."""
+    if hasattr(ctx, "_week_status"):
+        return ctx._week_status
+    ids = {p["id"] for p in page_providers(ctx)}
+    ws = weeks(ctx)
+    out = {}
+    for x in json.loads((ctx.content / "week-status.json").read_text())["week_status"]:
+        k = (x.get("provider"), x.get("week"))
+        have = {y["key"][1] for y in ws.get(k[1], [])}
+        if k[0] not in ids or k[1] not in ws or x.get("status") not in ("not_run", "withheld") or k in out or k[0] in have:
+            raise SystemExit(f"build failed: bad entry in content/week-status.json: {x}")
+        out[k] = x["status"]
+    ctx._week_status = out
+    return out
+
+
 def provider_status(ctx, pid):
     if pid in {x["provider"] for x in ctx.latest.get("exclusions") or []}:
         return "excluded"
@@ -203,8 +220,10 @@ def week_body(ctx, week):
            f'<p>{e(c(ctx, WP, "Sets label"))} {sets} · n=<span data-src="set_rows">{n}</span></p>'
            f'<p>{e(c(ctx, WP, "Run dates label"))}</p><ul>{dates}</ul>')
     note = f'<p class="lcopy" data-copy="below-minimum">{e(c(ctx, WP, "Below minimum note"))}</p>' if n < MIN_N else ""
-    notrun = "".join(f'<p class="lcopy" data-copy="not-run"><a href="/providers/{e(p["id"])}/">{e(p["name"])}</a>: {e(c(ctx, WP, "Excluded" if p["id"] in ex else "Not run"))}</p>'
+    label = {"not_run": "Not run", "withheld": "Withheld"}
+    notrun_items = "".join(f'<li data-copy="not-run"><a href="/providers/{e(p["id"])}/">{e(p["name"])}</a>: {e(c(ctx, WP, "Excluded" if p["id"] in ex else label.get(week_status(ctx).get((p["id"], week)), "Unknown status")))}</li>'
                      for p in sorted(page_providers(ctx), key=lambda p: p["name"].lower()) if p["id"] not in have)
+    notrun = f'<h2>{e(c(ctx, WP, "Not run heading"))}</h2><ul class="not-run">{notrun_items}</ul>' if notrun_items else ""
     named = "".join(f'<li><a href="/providers/{e(pid)}/">{e(_name(ctx, pid))}</a></li>' for pid in sorted(have, key=lambda i: _name(ctx, i).lower()))
     ws = sorted(weeks(ctx))
     i = ws.index(week)
