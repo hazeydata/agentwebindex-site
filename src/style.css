@@ -378,4 +378,4 @@ ul.not-run li + li { margin-top: 0; }
 ul.not-run a { display: inline-flex; align-items: center; min-height: var(--hit); }
 
 .week-nav { display: flex; flex-wrap: wrap; gap: var(--s0) var(--s2); margin-top: var(--s2); }
-.week-nav a { display: inline-flex; align-items: center; min-height: var(--hit); }
+.week-nav a { display: inline-flex; align-items: center; min-height: var(--hit); gap: 0.25em; }
