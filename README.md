@@ -91,7 +91,7 @@ newline stays; if AC19 is ever reworded to ignore whitespace-separated closings,
 - The home `section#latest-week` is still Week 49. It cannot move until writing supplies new wording: Story, Apify, TinyFish fetch note, Bright Data note and the pass-rate chart.
 - The W50 methodology note is the last bullet under "Limits, plainly." on `/methodology/`, word for word from agentwebindex-meta `cycles/2026-12-07-awi-w50-run/summary.md` (a bullet, not a step, so the W49 note's unlabeled step keeps its markup; it doesn't name the Apify provider, which the allowlist guard would pin).
 - Apify allowlist counts (render.APIFY_ALLOW and its copy in tools/trace_w45.py): `/providers/apify/` 46 → 52 (two new W50 rows, three mentions each) and `/weeks/2026-50/` 8. Tests: sitemap 35 URLs; `test_ac22_existing_pages_unchanged` builds BASE's code and copy on this tree's vendored data (same pin) and allows only the W50 limits bullet as a difference; `tests/numbers_baseline.json` gains `006,` and `403` on /methodology/.
-- `sync_data.sh` also drops the held provider's price files and its `index.json` entry (reason in the script header).
+- `sync_data.sh` also drops the held provider's price files and its `index.json` entry via `tools/strip_held.py` (exact id, not a pattern or glob; prints on every run, including when nothing was dropped; `tests/test_sync_data.py`). Lucille 2, Dec 7, 2026, 11:52 AM ET, kept the strip on those three conditions. To lift the hold later, delete the one `python3 tools/strip_held.py` line in `sync_data.sh`.
 
 ## Run locally
 ```

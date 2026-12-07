@@ -7,6 +7,8 @@ nice -n 19 python3 -m tests.run_dist
 nice -n 19 python3 -m tests.test_dist
 # AWI-SITE-PROVIDER-PAGES-001: provider and week pages (recomputed from data; two-build determinism, R3 mutant, base-commit diff)
 nice -n 19 python3 -m tests.test_pages
+# AWI-W50-BASE-RUN-001: held-provider strip (exact name, print always, others untouched)
+nice -n 19 python3 -m tests.test_sync_data
 # deploy smoke logic (scripts/deploy/smoke.py): SPA-fallback false positive, worker never served as JS, API routes not HTML
 nice -n 19 python3 -m unittest -q tests.test_deploy_smoke tests.test_refresh_dist_guards
 # AWI-W45-PUBLISH-001: every week-45 cell on / traced back to content/w45-tables-regrade.json (exit 1 on any untraced or wrong cell)
