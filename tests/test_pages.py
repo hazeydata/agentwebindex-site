@@ -15,9 +15,9 @@ SITE = "https://agentwebindex.com"
 HOLD = {"context" + "dev"}
 WITHHELD = {("scrape", "brightdata", "scrape_urls", "2026-11-02"), ("search", "firecrawl", "search_evergreen", "2026-11-02")}
 BANNED = {("search", "exa", "search_evergreen", "2026-10-23"), ("search", "tavily", "search_evergreen", "2026-10-23")}
-GOLDEN = {"date": "2026-12-04", "data_pin": "fa93e8d6", "shown": 46,
-          "providers": {"apify": 10, "tinyfish": 10, "exa": 7, "tavily": 7, "browserless": 7, "firecrawl": 5},
-          "weeks": {"2026-42": 4, "2026-43": 4, "2026-45": 3, "2026-46": 6, "2026-47": 8, "2026-48": 8, "2026-49": 8}}
+GOLDEN = {"date": "2026-12-07", "data_pin": "5801ea57", "shown": 54,
+          "providers": {"apify": 12, "tinyfish": 12, "exa": 8, "tavily": 8, "browserless": 8, "firecrawl": 6},
+          "weeks": {"2026-42": 4, "2026-43": 4, "2026-45": 3, "2026-46": 6, "2026-47": 8, "2026-48": 8, "2026-49": 8, "2026-50": 8}}
 BANNED_WORDS = re.compile(r"(?i)\b(?:rank|ranked|#1|up from|down from|improved|declined|better than|worse than|trend|vs)\b|#1")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -25,7 +25,7 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 LATEST = json.loads((R / "data/benchmarks/latest.json").read_text())
 MAN = json.loads((R / "content/w45-results.json").read_text())
-GRADE = json.loads((R / MAN["regrade_file"]).read_text())
+GRADE = json.loads((R / MAN.get("pages_regrade_file", MAN["regrade_file"])).read_text())   # AWI-W50-BASE-RUN-001: provider and week pages read the pinned W50 regrade copy
 PINS = json.loads((R / "pins.json").read_text())
 PRICING = P.load_pricing(R / "data/_upstream/pricing.yaml")
 DOC = copydoc.load()
@@ -219,6 +219,24 @@ class Allocation(unittest.TestCase):
         self.assertIsNone(re.search(r"2026-4[0-9]", " ".join(r["cells"]["Run date"] for r in bl)))
 
 
+class PagesRegrade(unittest.TestCase):
+    """AWI-W50-BASE-RUN-001: provider and week pages read the Week 50 regrade copy; the home latest-week section stays on regrade_file."""
+    def test_pin_and_superset_of_week_49(self):
+        raw = (R / MAN["pages_regrade_file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["pages_regrade_sha256"])
+        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-50.json").read_bytes())
+        w49, w50 = keyed(json.loads((R / "content/w45-tables-regrade.json").read_text())), keyed(json.loads(raw))
+        for k, r in w49.items():
+            self.assertIn(k, w50, k)
+            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w50[k]["passed"]), v(w50[k]["attempted"])), k)
+
+    def test_weeks_include_2026_50(self):
+        import pages
+        c = type("Ctx", (), {})()
+        c.providers, c.content, c.pins, c.latest = PROVIDERS, R / "content", PINS, LATEST
+        self.assertIn("2026-50", pages.weeks(c))
+
+
 class Cells(unittest.TestCase):
     def ctx(self):
         c = type("Ctx", (), {})()
@@ -329,7 +347,7 @@ class Site(unittest.TestCase):
         base = ["/", "/data/", "/disclosures/", "/methodology/", "/newsletter/", "/prices/", "/sponsors/", "/tell-us/"]
         self.assertEqual(sorted(urls), sorted(SITE + p for p in base + new_paths()))
         self.assertEqual(len(urls), 8 + 1 + len(PAGE_IDS) + 1 + len(week_plan()))
-        self.assertEqual(len(urls), 34)
+        self.assertEqual(len(urls), 35)   # 34 + /weeks/2026-50/ (AWI-W50-BASE-RUN-001)
         allow = re.findall(r"^Allow: (/\S+)$", (D / "robots.txt").read_text(), re.M)
         self.assertEqual(sorted(allow), sorted(p for p in base + new_paths() if p != "/"))
         for bad in ("/results/", "/newsletter/thanks/"):
@@ -418,6 +436,13 @@ class Site(unittest.TestCase):
             root.mkdir()
             arc = subprocess.run(["git", "-C", str(R), "archive", BASE], capture_output=True, check=True).stdout
             tarfile.open(fileobj=io.BytesIO(arc)).extractall(root, filter="data")
+            # AWI-W50-BASE-RUN-001: the data pin moved after BASE, so BASE's code and copy are built on this tree's vendored data (same pin);
+            # the only other allowed difference is the W50 methodology note, which is one Limits bullet on /methodology/ and is removed from this tree's page below.
+            shutil.rmtree(root / "data")
+            shutil.copytree(R / "data", root / "data")
+            shutil.copy2(R / "tests/data_pin_manifest.json", root / "tests/data_pin_manifest.json")
+            old_pin = re.search(r'"data": "([0-9a-f]{40})"', (root / "pins.json").read_text()).group(1)
+            (root / "pins.json").write_text((root / "pins.json").read_text().replace(old_pin, PINS["data"], 1))
             r = build_in(root)
             self.assertEqual(r.returncode, 0, r.stderr[-500:])
             for path in ("/", "/methodology/", "/data/", "/disclosures/", "/sponsors/", "/newsletter/", "/tell-us/", "/prices/"):
@@ -426,6 +451,9 @@ class Site(unittest.TestCase):
                 self.assertNotEqual(foot.search(page(path)).group(0), foot.search(f.read_text()).group(0))
                 if path == "/prices/":
                     b = wrap.sub(r"\1", b)
+                if path == "/methodology/":
+                    b, n = re.subn(r"<li>Week 50's browser-fetch set[^<]*</li>\n?", "", b)
+                    self.assertEqual(n, 1)
                 self.assertEqual(a, b, path)
             self.assertEqual({k: x for k, x in sha_tree(root / "dist", "data").items() if k != "data/index.html"}, {k: x for k, x in sha_tree(D, "data").items() if k != "data/index.html"})
 
@@ -440,7 +468,7 @@ class Site(unittest.TestCase):
                 trees.append(sha_tree(root / "dist", "providers", "weeks"))
             self.assertEqual(trees[0], trees[1])
             self.assertEqual(trees[0], sha_tree(D, "providers", "weeks"))
-            self.assertEqual(len(trees[0]), 17 + 1 + 7 + 1)
+            self.assertEqual(len(trees[0]), 17 + 1 + 8 + 1)
 
 
 class Guards(unittest.TestCase):

@@ -126,6 +126,7 @@ Week 49's browser-fetch set (11 article pages) was frozen before our new title r
 - The rankings are one run, Oct 23, 2026. Weekly news runs since then sit in their own sections. The plan is three runs a week, averaged. We're not there yet.
 - Five providers have rows in our downloadable data: Exa, Tavily, Browserless, Apify and TinyFish. Eleven more are priced but not yet in the evergreen rankings. Brave's terms forbid benchmarking, and Bright Data's last complete scrape run is Nov 2, 2026 (not the latest week; not yet in the evergreen rankings).
 - A pass means the result passed our check. It says nothing about the quality of the rest of the results.
+- Week 50's browser-fetch set (11 article pages) is the first one frozen with our title rule. For each page, the expected text comes from the page's h1, then og:title, then the page title, and the first one that contains the feed headline wins. On all 11 pages it was the h1, and it contained the feed headline every time. Five of the set's 16 candidate pages were left out at freeze: four npr.org pages timed out and one techpowerup.com page returned HTTP 403. TinyFish passed 10 of 11 pages, and the two other providers we ran on this set passed all 11. TinyFish's one miss, item W50-006, is not a banner case: the expected text is the page's h1, and TinyFish's text starts with the page's og:title. Week 49 and earlier weeks stay as published.
 
 Results trace to our run logs; prices to providers' published pricing pages. If one is wrong, that's on us, and we'll say so here.
 
