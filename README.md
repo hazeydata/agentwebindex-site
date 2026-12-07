@@ -86,7 +86,7 @@ newline stays; if AC19 is ever reworded to ignore whitespace-separated closings,
 - `#latest-week` is Week 49 (Nov 30 regrade, Browserless scrape dated Oct 23 on its own row, Bright Data a Nov 2 note only); ranking charts remain Oct 23 marks at pin `7fdefab` (the 8 ranking SVGs are unchanged). Lucille 2: 5 priced / 11 also-priced / 16 total (held provider excluded from also-priced and from downloadable `data/prices*`).
 
 ## Week 50 staging (AWI-W50-BASE-RUN-001, staged; not deployed)
-- Data pin: agentwebindex pull/70 head `5801ea57` (staged `latest-2026-50.json`; vendored `data/spend/2026-12-quota.json`).
+- Data pin: agentwebindex#70 merge `c3af224e` (staged `latest-2026-50.json`; vendored `data/spend/2026-12-quota.json`).
 - The provider pages and week pages read the W50 regrade copy `content/w50-tables-regrade.json` (manifest `pages_regrade_*` keys in `content/w45-results.json`, sha256 checked by `pins.check()`). `pages.pages_doc` picks it; `/weeks/2026-50/` is new.
 - The home `section#latest-week` is still Week 49. It cannot move until writing supplies new wording: Story, Apify, TinyFish fetch note, Bright Data note and the pass-rate chart.
 - The W50 methodology note is the last bullet under "Limits, plainly." on `/methodology/`, word for word from agentwebindex-meta `cycles/2026-12-07-awi-w50-run/summary.md` (a bullet, not a step, so the W49 note's unlabeled step keeps its markup; it doesn't name the Apify provider, which the allowlist guard would pin).
