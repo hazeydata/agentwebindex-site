@@ -1,6 +1,6 @@
 """Provider and week pages (AWI-SITE-PROVIDER-PAGES-001; stdlib plus the site's own modules, no network, no subprocess).
 
-Rows come from the regrade file pinned in content/w45-results.json (R1: a key also in data/benchmarks/latest.json is rendered from the
+Rows come from the pages regrade file pinned in content/w45-results.json (pages_regrade_file, else regrade_file) (R1: a key also in data/benchmarks/latest.json is rendered from the
 latest.json row; a row only in latest.json is also shown). R2: withheld keys never render. R3: passed and attempted must agree for every key
 in both files (except the banned evergreen keys, where latest.json wins), or the build fails. Every human-facing string comes from copy.md
 sections "Provider pages", "Week pages" and "Footer links". build.py supplies ctx.exclusion_public and ctx.site_url.
@@ -25,11 +25,19 @@ def _rows(doc):
             for i, r in enumerate(rs) if not r.get("mock") and render.v(r.get("attempted")) is not None}
 
 
+def pages_doc(ctx):
+    """Regrade doc for the provider and week pages: manifest pages_regrade_file when present, else the home page's regrade doc."""
+    meta, doc = render.w45_doc(ctx)
+    if meta.get("pages_regrade_file"):
+        return json.loads((ctx.content.parent / meta["pages_regrade_file"]).read_text())
+    return doc
+
+
 def allocate(ctx):
     """[{key, cat, i, row, src}] for every shown row, in regrade order then latest-only rows. Fails the build on an R3 mismatch."""
     if hasattr(ctx, "_alloc"):
         return ctx._alloc
-    pub, grade = _rows(ctx.latest), _rows(render.w45_doc(ctx)[1])
+    pub, grade = _rows(ctx.latest), _rows(pages_doc(ctx))
     out, bad = [], []
     for k, (c, i, r) in grade.items():
         if k in WITHHELD:
@@ -101,7 +109,7 @@ def provider_status(ctx, pid):
         return "excluded"
     if provider_rows(ctx, pid):
         return "results"
-    seen = _rows(ctx.latest) | _rows(render.w45_doc(ctx)[1])
+    seen = _rows(ctx.latest) | _rows(pages_doc(ctx))
     return "withheld" if any(k[1] == pid for k in seen) else "no_result"
 
 

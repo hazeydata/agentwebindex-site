@@ -13,6 +13,13 @@
 # vendor it (Lucille 2 pick (a), Dec 1, 2026, 4:54 PM ET). Those site files therefore no longer match the pin
 # sha for that one path. Routes are unchanged. data_pin_manifest.json still hashes only latest.json and
 # data/_upstream/* (still equal to the pin).
+# In addition to Lucille 2's pick (a) text_diff strip: the site does not vendor the held provider's price files or its
+# data/prices/index.json entry (tools/strip_held.py, exact id, not a pattern or glob). Lucille 2, Dec 7, 2026, 11:52 AM ET,
+# kept this strip on three conditions: (a) exact name only, (b) print what was dropped on every run, including when nothing
+# was dropped, (c) a test proves the held provider is stripped and every other provider is untouched. The daily upstream
+# snapshot writes the files back into the data repo, which would otherwise fail AC-4 and leave untracked files that build.py
+# copies into dist. Routes are unchanged. data_pin_manifest.json still hashes only latest.json and data/_upstream/* (unchanged).
+# To lift the hold later, delete the one `python3 tools/strip_held.py` line below (the call after the text_diff strip).
 set -euo pipefail
 SHA="${1:?usage: $0 <full-40-hex-agentwebindex-sha> [repo-url-or-path]}"
 [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "sha must be exactly 40 lowercase hex characters (a full commit sha, not a branch, ref or short sha): $SHA" >&2; exit 2; }
@@ -54,4 +61,5 @@ for p in sorted(root.glob("*.json")):
     print(f"stripped diff.text_diff from {p}")
 print(f"stripped diff.text_diff from {n} data/prices/*.json file(s)")
 PY
+python3 tools/strip_held.py   # Lucille 2, Dec 7, 2026, 11:52 AM ET: lift the hold by deleting this line
 echo "synced data/ from $REPO @ $FULL (recorded repo: $RECORD)"

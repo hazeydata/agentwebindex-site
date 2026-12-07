@@ -1,5 +1,5 @@
 {
- "_doc": "Numbers visible on each page at data pin 7fdefab3 (chart SVGs and #latest-week excluded, same as Polish.test_no_number_added_or_changed). Regenerate when the data pin moves. Added for W47 (now W48): '2,' (Nov 2, 2026) and '48' (week 48) on / and /methodology/. Added for W49: '49', '11', '009' and '011' (Week 49 browser-fetch note, items W49-009 and W48-011) on /methodology/. Added for issue #60 note: '300' (snippet characters) and '60' (issue number) on /methodology/. The W49 methodology note also emits '009,', '011,', '1,' (from 'h1,') and '50,' (from 'Week 50,').",
+ "_doc": "Numbers visible on each page at data pin 7fdefab3 (chart SVGs and #latest-week excluded, same as Polish.test_no_number_added_or_changed). Regenerate when the data pin moves. Added for W47 (now W48): '2,' (Nov 2, 2026) and '48' (week 48) on / and /methodology/. Added for W49: '49', '11', '009' and '011' (Week 49 browser-fetch note, items W49-009 and W48-011) on /methodology/. Added for issue #60 note: '300' (snippet characters) and '60' (issue number) on /methodology/. The W49 methodology note also emits '009,', '011,', '1,' (from 'h1,') and '50,' (from 'Week 50,'). Added for W50: '006,' (item W50-006) and '403' (HTTP 403) on /methodology/ (the W50 methodology note).",
  "pages": {
   "/": [
    "$0",
@@ -134,7 +134,9 @@
    "009,",
    "011,",
    "1,",
-   "50,"
+   "50,",
+   "006,",
+   "403"
   ],
   "/data/": [
    "4.0"

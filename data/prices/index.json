@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-01T09:27:09+00:00",
+ "generated_at": "2026-12-07T09:23:38+00:00",
  "providers": [
   {
    "provider": "exa",
    "status": "ok",
    "http": 200,
-   "n_prices": 28,
+   "n_prices": 29,
    "error": null,
    "changed": false
   },
@@ -23,7 +23,7 @@
    "http": 200,
    "n_prices": 15,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "linkup",
@@ -39,7 +39,7 @@
    "http": 200,
    "n_prices": 19,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "serper",
@@ -95,7 +95,7 @@
    "http": 200,
    "n_prices": 10,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "browserbase",
@@ -117,7 +117,7 @@
    "provider": "browserless",
    "status": "ok",
    "http": 200,
-   "n_prices": 17,
+   "n_prices": 22,
    "error": null,
    "changed": false
   },
