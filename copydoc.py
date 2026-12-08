@@ -81,7 +81,7 @@ def load(path=None):
 
 
 def alt_texts(path=None):
-    """{'pass-rate': alt, 'cost-per-success': alt, 'week49-pass-rate': alt} from content/chart-alt.md ('- her-<name>-*: "alt"' lines)."""
+    """{'pass-rate': alt, 'cost-per-success': alt, 'week50-pass-rate': alt} from content/chart-alt.md ('- her-<name>-*: "alt"' lines)."""
     out = {}
     for m in re.finditer(r'^- her-([a-z0-9-]+?)-\*: "(.*)"\s*$', Path(path or CONTENT / "chart-alt.md").read_text(), re.M):
         out[m.group(1)] = m.group(2)

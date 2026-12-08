@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-label="Week 50 news search: Exa and TinyFish tied at 14 of 16 checks, with overlapping intervals; Apify and Browserless fetch read all 11 pages." xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="520.25875pt" viewBox="0 0 518.4 520.25875" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T11:04:38.735838</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 520.25875 
+L 518.4 520.25875 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 88.128 279.34 
+L 342.144 279.34 
+L 342.144 156.94 
+L 88.128 156.94 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m06e04d6608" d="M 0 0 
+L 0 2 
+" style="stroke: #999999; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m06e04d6608" x="88.128" y="279.34" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="88.128" y="293.55875" transform="rotate(-0 88.128 293.55875)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m06e04d6608" x="151.632" y="279.34" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="151.632" y="293.55875" transform="rotate(-0 151.632 293.55875)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m06e04d6608" x="215.136" y="279.34" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="215.136" y="293.55875" transform="rotate(-0 215.136 293.55875)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m06e04d6608" x="278.64" y="279.34" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="278.64" y="293.55875" transform="rotate(-0 278.64 293.55875)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m06e04d6608" x="342.144" y="279.34" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="342.144" y="293.55875" transform="rotate(-0 342.144 293.55875)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="269.576298" transform="rotate(-0 84.628 269.576298)">Apify</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="246.037837" transform="rotate(-0 84.628 246.037837)">Tavily</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="222.499375" transform="rotate(-0 84.628 222.499375)">Firecrawl</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="198.960913" transform="rotate(-0 84.628 198.960913)">TinyFish</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="175.422452" transform="rotate(-0 84.628 175.422452)">Exa</text>
+     </g>
+    </g>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 250.638974 171.063077 
+L 333.259346 171.063077 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 250.638974 194.601538 
+L 333.259346 194.601538 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 172.405925 218.14 
+L 283.470461 218.14 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 159.250543 241.678462 
+L 271.021457 241.678462 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 104.187847 265.216923 
+L 227.180589 265.216923 
+" style="fill: none; stroke: #d1d1d1; stroke-width: 1.6"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.128 279.34 
+L 342.144 279.34 
+" style="fill: none; stroke: #999999; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dot-search-0">
+    <defs>
+     <path id="m88b83cfec1" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #0072b2"/>
+    </defs>
+    <g>
+     <use xlink:href="#m88b83cfec1" x="310.392" y="171.063077" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-search-0">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="174.519444" transform="rotate(-0 354.8448 174.519444)">14 of 16 (88%)</text>
+   </g>
+   <g id="dot-search-1">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="310.392" y="194.601538" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-search-1">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="198.057906" transform="rotate(-0 354.8448 198.057906)">14 of 16 (88%)</text>
+   </g>
+   <g id="dot-search-2">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="231.012" y="218.14" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-search-2">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="221.596367" transform="rotate(-0 354.8448 221.596367)">9 of 16 (56%)</text>
+   </g>
+   <g id="dot-search-3">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="215.136" y="241.678462" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-search-3">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="245.134829" transform="rotate(-0 354.8448 245.134829)">8 of 16 (50%)</text>
+   </g>
+   <g id="dot-search-4">
+    <defs>
+     <path id="m4621a95d7e" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #999999"/>
+    </defs>
+    <g>
+     <use xlink:href="#m4621a95d7e" x="144.576" y="265.216923" style="fill: #999999; stroke: #999999"/>
+    </g>
+   </g>
+   <g id="label-search-4">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #333333" x="354.8448" y="268.114423" transform="rotate(-0 354.8448 268.114423)">2 of 9 (22%) · 9 items only</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 88.128 432.64375 
+L 342.144 432.64375 
+L 342.144 359.20375 
+L 88.128 359.20375 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m06e04d6608" x="88.128" y="432.64375" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="88.128" y="446.8625" transform="rotate(-0 88.128 446.8625)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m06e04d6608" x="151.632" y="432.64375" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="151.632" y="446.8625" transform="rotate(-0 151.632 446.8625)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m06e04d6608" x="215.136" y="432.64375" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="215.136" y="446.8625" transform="rotate(-0 215.136 446.8625)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m06e04d6608" x="278.64" y="432.64375" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="278.64" y="446.8625" transform="rotate(-0 278.64 446.8625)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m06e04d6608" x="342.144" y="432.64375" style="fill: #999999; stroke: #999999; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: middle; fill: #333333" x="342.144" y="446.8625" transform="rotate(-0 342.144 446.8625)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="423.233125" transform="rotate(-0 84.628 423.233125)">TinyFish</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17"/>
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="400.283125" transform="rotate(-0 84.628 400.283125)">Browserless</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18"/>
+     <g id="text_18">
+      <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: end; fill: #333333" x="84.628" y="377.333125" transform="rotate(-0 84.628 377.333125)">Apify</text>
+     </g>
+    </g>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 276.394494 372.97375 
+L 342.144 372.97375 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 276.394494 395.92375 
+L 342.144 395.92375 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="wilson-ci">
+    <path d="M 246.287347 418.87375 
+L 338.020875 418.87375 
+" style="fill: none; stroke: #8cc0dc; stroke-width: 1.6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 88.128 432.64375 
+L 342.144 432.64375 
+" style="fill: none; stroke: #999999; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dot-fetch-0">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="342.144" y="372.97375" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-fetch-0">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="376.430117" transform="rotate(-0 354.8448 376.430117)">11 of 11 (100%)</text>
+   </g>
+   <g id="dot-fetch-1">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="342.144" y="395.92375" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-fetch-1">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="399.380117" transform="rotate(-0 354.8448 399.380117)">11 of 11 (100%)</text>
+   </g>
+   <g id="dot-fetch-2">
+    <g>
+     <use xlink:href="#m88b83cfec1" x="319.051636" y="418.87375" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="label-fetch-2">
+    <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #0072b2" x="354.8448" y="422.330117" transform="rotate(-0 354.8448 422.330117)">10 of 11 (91%)</text>
+   </g>
+  </g>
+  <g id="title">
+   <text style="font-weight: 600; font-size: 11px; font-family: 'Space Grotesk'; fill: #333333" transform="translate(20.736 21.698044)">Week 50 news search: Exa and TinyFish tied at 14 of 16 checks, with overlapping intervals;</text>
+   <text style="font-weight: 600; font-size: 11px; font-family: 'Space Grotesk'; fill: #333333" transform="translate(20.736 37.800772)">Apify and Browserless fetch read all 11 pages.</text>
+  </g>
+  <g id="subtitle">
+   <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 57.634629)">Pass rate (passed / attempted) with 95% intervals; compare within a panel. Search and fetch: Week 50 run,</text>
+   <text style="font-size: 9.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 71.39998)">Dec 7, 2026.</text>
+  </g>
+  <g id="job-search">
+   <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #333333" x="20.736" y="147.435811" transform="rotate(-0 20.736 147.435811)">Search · Week 50 news set, 16 items · Dec 7, 2026 run</text>
+  </g>
+  <g id="note-search">
+   <text style="font-size: 8.75px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #999999" x="20.736" y="314.034951" transform="rotate(-0 20.736 314.034951)">Apify ran 9 items, not the 16-item set, so it is not comparable with the rows above.</text>
+  </g>
+  <g id="job-fetch">
+   <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #333333" x="20.736" y="349.699561" transform="rotate(-0 20.736 349.699561)">Fetch · Week 50 news pages, 11 pages · Dec 7, 2026 run</text>
+  </g>
+  <g id="below-minimum-flag">
+   <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #333333" x="20.736" y="93.308965" transform="rotate(-0 20.736 93.308965)">Below our minimum (n=16). Treat every row as early. Rows a check or two apart are ties, not rankings.</text>
+  </g>
+  <g id="brightdata-note">
+   <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #333333" x="20.736" y="111.847207" transform="rotate(-0 20.736 111.847207)">Bright Data: No published score</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 470.383562)">Search graded with canon-2026-11-23; fetch pass/fail from the run log. Intervals: Wilson 95%, computed from</text>
+   <text style="font-size: 8.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 483.239397)">the passed / attempted counts on the Week 50 page.</text>
+   <text style="font-size: 8.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 496.334294)">Source: agentwebindex.com/weeks/2026-50/ (Results table), cross-checked with the site build data for the</text>
+   <text style="font-size: 8.5px; font-family: 'Inter', sans-serif; fill: #999999" transform="translate(20.736 509.332903)">Week 50 run (sha256 4a69de33…)</text>
+  </g>
+ </g>
+</svg>

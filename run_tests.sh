@@ -11,10 +11,10 @@ nice -n 19 python3 -m tests.test_pages
 nice -n 19 python3 -m tests.test_sync_data
 # deploy smoke logic (scripts/deploy/smoke.py): SPA-fallback false positive, worker never served as JS, API routes not HTML
 nice -n 19 python3 -m unittest -q tests.test_deploy_smoke tests.test_refresh_dist_guards
-# AWI-W45-PUBLISH-001: every week-45 cell on / traced back to content/w45-tables-regrade.json (exit 1 on any untraced or wrong cell)
+# AWI-W45-PUBLISH-001: every week-45 cell on / traced back to content/w50-tables-regrade.json (exit 1 on any untraced or wrong cell)
 nice -n 19 python3 tools/trace_w45.py
-# AWI-W49-PUBLISH-001: every number in the built #latest-week matches the staged regrade; no 69/120, Tavily 87 or Exa 59 in dist
-nice -n 19 python3 tools/check_w49_numbers.py
+# AWI-HOME-W50-001: every number in the built #latest-week matches the staged regrade; no 69/120, Tavily 87 or Exa 59 in dist
+nice -n 19 python3 tools/check_w50_numbers.py
 # signup (AWI-SIGNUP-FORM-001): endpoint/retry/export on mocks, SQL vs SQLite, secret scan, mutants on save-order + fallback
 nice -n 19 node --test 'tests/signup/*.test.mjs'
 nice -n 19 python3 tests/signup/sql_check.py

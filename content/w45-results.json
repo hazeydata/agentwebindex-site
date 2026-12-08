@@ -1,25 +1,18 @@
 {
- "_doc": "AgentWebIndex week 49 (news_2026-49, run Nov 30, 2026; run ticket AWI-W49-BASE-RUN-001, publish ticket AWI-W49-PUBLISH-001). content/w45-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-49.json, sha256 d0e1cdff…). The site shows rows with run_date 2026-11-30 plus the extra_rows entry (Browserless scrape_urls, Oct 23, dated on its own row). Bright Data is not in the table (no score on the page); a dated note records its last complete scrape run of Nov 2, 2026. Every number in #latest-week comes from that regrade file. Never hand-edit.",
- "ticket": "AWI-W49-PUBLISH-001",
- "week": "2026-49",
- "run_date": "2026-11-30",
- "regrade_file": "content/w45-tables-regrade.json",
- "regrade_sha256": "d0e1cdff60e24ba8a3ddb2944b7153263022681963fcbad21577afd008b8abe4",
- "regrade_source": "AWI-W49-BASE-RUN-001: python -m awibench.tables at agentwebindex 33e6d9319992376467fbdf17273be8723b909196 (agentwebindex#68 merge); unfiltered staged/latest-2026-49.json, vendored byte-identical.",
- "regrade_commit": "33e6d9319992376467fbdf17273be8723b909196",
- "pages_regrade_file": "content/w50-tables-regrade.json",
- "pages_regrade_sha256": "4a69de3372c3b0a4be0e9dedd16ffc3519d1722e3adbd0324aae2bbde379a6d2",
- "pages_regrade_source": "AWI-W50-BASE-RUN-001: python -m awibench.tables at agentwebindex#70 merge c3af224ed71f13392bc1d81b1c9d7376ab1612b5; byte-identical to data/benchmarks/staged/latest-2026-50.json. Used only by the provider pages and week pages (pages.py); the home page latest-week section stays on regrade_file (Week 49).",
- "run_logs_commit": "33e6d9319992376467fbdf17273be8723b909196",
- "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/68",
+ "_doc": "AgentWebIndex week 50 (news_2026-50, run Dec 7, 2026; run ticket AWI-W50-BASE-RUN-001, home ticket AWI-HOME-W50-001). content/w50-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-50.json, sha256 4a69de33…). The site shows rows with run_date 2026-12-07. There is no scrape row and no Bright Data row on the home table. Every number in #latest-week comes from that regrade file, which the provider pages and week pages also read. Never hand-edit.",
+ "ticket": "AWI-HOME-W50-001",
+ "week": "2026-50",
+ "run_date": "2026-12-07",
+ "regrade_file": "content/w50-tables-regrade.json",
+ "regrade_sha256": "4a69de3372c3b0a4be0e9dedd16ffc3519d1722e3adbd0324aae2bbde379a6d2",
+ "regrade_source": "AWI-W50-BASE-RUN-001: python -m awibench.tables at agentwebindex#70 merge c3af224ed71f13392bc1d81b1c9d7376ab1612b5; unfiltered staged/latest-2026-50.json, vendored byte-identical.",
+ "regrade_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
+ "run_logs_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
+ "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/70",
  "live_not_held": {
   "keenable": "Keenable"
  },
- "live_not_held_note": "Providers that are live (not publish_hold) and must be accounted for in week 49: a provider here with no week-49 regrade row gets the copy line '<Name>: not run this week'. Lucille 2 ruling, Nov 2 2026: Keenable is live; AC-4 lifted for Keenable only.",
- "extra_rows": {
-  "browserless": "2026-10-23"
- },
- "extra_rows_note": "Browserless scrape_urls was not rerun in W49. Its Oct 23, 2026 scrape run (79/120) is shown with its own Run date and a row-note; it is not in the 'Ran Nov 30, 2026:' list and not in the heading/source date. It must never be labelled Week 49. Bright Data is intentionally omitted from extra_rows: no Bright Data score (69/120) appears on the page.",
+ "live_not_held_note": "Providers that are live (not publish_hold) and must be accounted for in week 50: a provider here with no week-50 regrade row gets the copy line '<Name>: No published score'. Lucille 2 ruling, Nov 2 2026: Keenable is live; AC-4 lifted for Keenable only.",
  "extra_names": {
   "tinyfish": "TinyFish"
  },

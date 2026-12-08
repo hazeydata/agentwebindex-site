@@ -25,7 +25,7 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 LATEST = json.loads((R / "data/benchmarks/latest.json").read_text())
 MAN = json.loads((R / "content/w45-results.json").read_text())
-GRADE = json.loads((R / MAN.get("pages_regrade_file", MAN["regrade_file"])).read_text())   # AWI-W50-BASE-RUN-001: provider and week pages read the pinned W50 regrade copy
+GRADE = json.loads((R / MAN["regrade_file"]).read_text())   # AWI-HOME-W50-001: home, provider pages and week pages read the one pinned W50 regrade file
 PINS = json.loads((R / "pins.json").read_text())
 PRICING = P.load_pricing(R / "data/_upstream/pricing.yaml")
 DOC = copydoc.load()
@@ -204,7 +204,7 @@ class Allocation(unittest.TestCase):
                 self.assertNotIn((cells["Category"], r["attrs"]["data-provider"], cells["Set"], cells["Run date"]),
                                  {(c, p, st, render.day_label(d)) for c, p, st, d in WITHHELD}, path)
             self.assertIsNone(re.search(r"69\s*(?:/|of)\s*120", text(s)), path)
-        self.assertEqual(subprocess.run([sys.executable, "tools/check_w49_numbers.py"], cwd=R, capture_output=True).returncode, 0)
+        self.assertEqual(subprocess.run([sys.executable, "tools/check_w50_numbers.py"], cwd=R, capture_output=True).returncode, 0)
 
     def test_ac12_week_attribution(self):
         for w in week_plan():
@@ -220,12 +220,12 @@ class Allocation(unittest.TestCase):
 
 
 class PagesRegrade(unittest.TestCase):
-    """AWI-W50-BASE-RUN-001: provider and week pages read the Week 50 regrade copy; the home latest-week section stays on regrade_file."""
+    """AWI-HOME-W50-001: the home latest-week section, provider pages and week pages all read the one Week 50 regrade file."""
     def test_pin_and_superset_of_week_49(self):
-        raw = (R / MAN["pages_regrade_file"]).read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["pages_regrade_sha256"])
+        raw = (R / MAN["regrade_file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["regrade_sha256"])
         self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-50.json").read_bytes())
-        w49, w50 = keyed(json.loads((R / "content/w45-tables-regrade.json").read_text())), keyed(json.loads(raw))
+        w49, w50 = keyed(json.loads((R / "data/benchmarks/staged/latest-2026-49.json").read_text())), keyed(json.loads(raw))
         for k, r in w49.items():
             self.assertIn(k, w50, k)
             self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w50[k]["passed"]), v(w50[k]["attempted"])), k)
@@ -449,6 +449,8 @@ class Site(unittest.TestCase):
                 f = (root / "dist" / path.strip("/") / "index.html")
                 a, b = foot.sub("", f.read_text()), foot.sub("", page(path))
                 self.assertNotEqual(foot.search(page(path)).group(0), foot.search(f.read_text()).group(0))
+                if path == "/":
+                    a, b = (re.sub(r'<section id="latest-week">.*?</section>', "", t, count=1, flags=re.S) for t in (a, b))
                 if path == "/prices/":
                     b = wrap.sub(r"\1", b)
                 if path == "/methodology/":
@@ -490,9 +492,12 @@ class Guards(unittest.TestCase):
         base = ast.literal_eval(re.search(r"^APIFY_ALLOW = (\(.*?^\))", old, re.S | re.M).group(1))
         now = list(render.APIFY_ALLOW)
         gone = [x for x in base if x not in now]
-        self.assertEqual(gone, [x for x in base if x[0] == "/prices/"])
+        latest = ("/", "section", r'<section id="latest-week"[^>]*>', None)
+        self.assertEqual(gone, [x for x in base if x[0] == "/prices/" or x[:4] == latest])
+        self.assertEqual([x for x in now if x[:4] == latest], [latest + (36,)])
+        gone = [x for x in gone if x[:4] != latest]
         self.assertEqual([x[:4] + (x[4] - 1,) for x in now if x[0] == "/prices/"], gone)
-        self.assertTrue(all(x[0] in new_paths() or x[0] == "/prices/" for x in now if x not in base))
+        self.assertTrue(all(x[0] in new_paths() or x[0] == "/prices/" for x in now if x not in base and x[:4] != latest))
         self.assertEqual({p for p, *_ in now if p in new_paths()}, {p for p in new_paths() if re.search("(?i)apify", page(p))})
 
     def test_ac23_week_pages_carry_only_the_template(self):
