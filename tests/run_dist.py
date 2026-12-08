@@ -19,8 +19,8 @@ CANARIES = {
     # banker's rounding would turn 68.5% into 68%
     "banker_rounding": ("return f\"{(_D(x) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)}%\"",
                         "return f\"{(_D(x) * 100).quantize(Decimal(1), rounding=\"ROUND_HALF_EVEN\")}%\"", {"test_rounding_cases_half_up"}, "prices.py"),
-    # chart accessible name dropped
-    "chart_alt_dropped": ("alt = e(ctx.alt[name], quote=True)", "alt = ''", {"test_charts_alt_title_caption", "test_one_h1_skip_link_main_and_img_alts"}),
+    # chart accessible name dropped (the W50 alt names Apify twice per wrapper, so the stand-in keeps those two mentions and the Apify allowlist count still builds)
+    "chart_alt_dropped": ("alt = e(ctx.alt[name], quote=True)", "alt = 'Apify Apify' if name == 'week50-pass-rate' else ''", {"test_charts_alt_title_caption", "test_one_h1_skip_link_main_and_img_alts"}),
     # a real pack sample value leaking into a page must be caught
     "pack_sample_leak": ('<p><a href="/methodology/">Methodology and limits</a></p>', '<p>$0.80 per 1,000 pages · <a href="/methodology/">Methodology and limits</a></p>',
                          {"test_no_pack_sample_values"}),

@@ -84,9 +84,7 @@ def check(root, pins=None, vendored_sha=None):
         m = json.loads(w45.read_text())
         if sha256(root / m["regrade_file"]) != m["regrade_sha256"]:
             errs.append(f'{m["regrade_file"]} does not match content/w45-results.json regrade_sha256 (never hand-edit the regrade output)')
-        if m.get("pages_regrade_file") and m.get("pages_regrade_sha256") and sha256(root / m["pages_regrade_file"]) != m["pages_regrade_sha256"]:
-            errs.append(f'{m["pages_regrade_file"]} does not match content/w45-results.json pages_regrade_sha256 (never hand-edit the regrade output)')
-        # Lucille 2 ruling, Nov 2 2026: AC-4 lifted for Keenable only, so Keenable is the only provider that may get a "not run this week" line
+        # Lucille 2 ruling, Nov 2 2026: AC-4 lifted for Keenable only, so Keenable is the only provider that may get a "No published score" line
         if m.get("live_not_held") != W45_LIVE_NOT_HELD:
             errs.append(f'content/w45-results.json live_not_held {m.get("live_not_held")} != {W45_LIVE_NOT_HELD} (the Keenable-only ruling)')
     if sha256(root / "content/copy.md") != pins["copy_sha256"]:

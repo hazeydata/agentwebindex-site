@@ -2,4 +2,4 @@
 ## Alt text (from copy.md captions, dots not bars)
 - her-pass-rate-*: "Dot chart with 95% intervals, pass rate on our test set, Oct 23, 2026 run. Search, 100 evergreen questions: Tavily 69% (69/100), Exa 40% (40/100). Scrape, 120 of 150 URLs tested, 30 skipped under Browserless's terms: Browserless 66% (79 of 120)."
 - her-cost-per-success-*: "Dot chart. Cost per 1,000 passed checks at entry-tier list price: Exa $17.50, Tavily $11.59, Browserless (scrape) $1.90. Open dots show list price per 1,000 calls: Exa $7.00, Tavily $8.00, Browserless $1.25."
-- her-week49-pass-rate-*: "Week 49 news search: 4 providers passed 7 to 13 of 16 checks, with overlapping intervals; TinyFish fetch passed 10 of 11."
+- her-week50-pass-rate-*: "Dot chart with 95% intervals, Week 50 run, Dec 7, 2026. Search, 16 news items: Exa and TinyFish 14 of 16 each, Firecrawl 9 of 16, Tavily 8 of 16, and Apify 2 of 9 on a 9-item run. Fetch, 11 pages: Apify and Browserless 11 of 11, TinyFish 10 of 11. Below our minimum (n=16). Bright Data: No published score."

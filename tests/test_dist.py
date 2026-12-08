@@ -173,7 +173,7 @@ def copy_strings():
                     chart = l[4:]
                 elif chart and chart.startswith(("Chart 1", "Chart 2")) and re.match(r"\*\*(Title|Caption):\*\*", l):
                     add("/", body(l))
-        elif title == "Week 49 results":
+        elif title == "Week 50 results":
             for l in lines:
                 if not l.startswith("<!--") and "{" not in body(l):   # templated fields (Sample, Source) are checked filled-in by W45Results
                     add("/", body(l))
@@ -444,10 +444,10 @@ class Pins(unittest.TestCase):
         self.assertTrue(rest.startswith("## Alt text"))
         self.assertEqual([l for l in rest.splitlines() if l.startswith("#")], [rest.splitlines()[0]])   # a single section
         self.assertRegex(PINS["queries_sha256"], r"^[0-9a-f]{64}$")   # sha256 of the full original QUERIES.md at 2c28c0a
-        self.assertEqual(set(copydoc.alt_texts()), {"pass-rate", "cost-per-success", "week49-pass-rate"})
+        self.assertEqual(set(copydoc.alt_texts()), {"pass-rate", "cost-per-success", "week50-pass-rate"})
         self.assertFalse((R / "content/QUERIES.md").exists())
 
-    def test_charts_byte_identical_to_pin(self):  # AC14 (R8): the 8 Oct 23 ranking SVGs plus the 4 W49 pass-rate SVGs; fonts are not byte-checked
+    def test_charts_byte_identical_to_pin(self):  # AC14 (R8): the 8 Oct 23 ranking SVGs plus the 4 W50 pass-rate SVGs; fonts are not byte-checked
         want = PINS["charts_sha256"]
         self.assertEqual(len(want), 12)
         self.assertTrue(all(n.endswith(".svg") and "/" not in n for n in want), sorted(want))
@@ -784,7 +784,7 @@ class Results(unittest.TestCase):
             self.assertEqual(render.unprefix_ids(m.group(1), pre), body, f)   # only ids/refs differ ...
             self.assertEqual(re.sub(r'(\bid="|href="#|url\(#)[^"\)]*', "", m.group(1)), re.sub(r'(\bid="|href="#|url\(#)[^"\)]*', "", body))   # ... nothing else
             n += 1
-        self.assertEqual(n, 12)   # 8 ranking SVGs + 4 W49 pass-rate SVGs
+        self.assertEqual(n, 12)   # 8 ranking SVGs + 4 W50 pass-rate SVGs
 
     def test_no_duplicate_ids_on_any_page_and_build_fails_on_one(self):  # R9.3
         for p in PAGES:
@@ -1109,9 +1109,9 @@ class Polish(unittest.TestCase):
         self.assertEqual(got_t, base["table"])
         self.assertEqual((len(got_t), len({r[0] for r in got_t}), sum(r[0] == "Apify" for r in got_t)), (18, 5, 2))   # R-9 at 7fdefab3
         for p in PAGES:
-            # the W49 chart's own text may say "not a ranking: no winner this week" (a negation, pinned by sha256), so it is cut out of this check
-            # likewise the W49 Story ("no winner", "a tie, not a ranking"): a negation, final copy, checked word for word against copy.md in test_coverage_failed_rows_and_holds
-            self.assertNotRegex(text_of(re.sub(r'<p class="lcopy" data-copy="story">.*?</p>', " ", re.sub(r'<figure class="chart" id="chart-week49-pass-rate">.*?</figure>', " ", page(p), flags=re.S), flags=re.S)), r"(?i)\b(rank(ed|ing)?|winner|best|top pick|#1|1st place|leader)\b", p)
+            # the W50 chart's own text may say "ties, not rankings" (a negation, pinned by sha256), so it is cut out of this check
+            # likewise the W50 Story ("ties, not rankings"): a negation, final copy, checked word for word against copy.md in test_coverage_failed_rows_and_holds
+            self.assertNotRegex(text_of(re.sub(r'<p class="lcopy" data-copy="story">.*?</p>', " ", re.sub(r'<figure class="chart" id="chart-week50-pass-rate">.*?</figure>', " ", page(p), flags=re.S), flags=re.S)), r"(?i)\b(rank(ed|ing)?|winner|best|top pick|#1|1st place|leader)\b", p)
         self.assertNotRegex(run, r'(?i)class="[^"]*\b(badge|rank|winner|highlight)\b')
         self.assertNotRegex((R / "render.py").read_text().split("def run_rows")[1].split("\ndef ")[0], r"success_rate|cost")
 
@@ -1159,7 +1159,7 @@ class Polish(unittest.TestCase):
 
     def test_ac4_lifted_for_keenable_only(self):  # Lucille 2 ruling, Nov 2 2026: AC-4 predates Fred's Oct 26 publish approval for Keenable.
         self.assertIn("Fred's Oct 26 publish approval for Keenable", self.AC4_KEENABLE_REASON)
-        self.assertFalse(self.BANNED.search(b"Keenable: not run this week"))
+        self.assertFalse(self.BANNED.search(b"Keenable: No published score"))
         with tempfile.TemporaryDirectory() as d:
             for i, txt in enumerate(("context" + "dev", "Context" + ".dev results", "CONTEXT" + "DEV")):   # mutant: the held name mentioned
                 f = Path(d) / f"m{i}.html"; f.write_text(f"<p>{txt}</p>")
@@ -1240,12 +1240,12 @@ class Polish(unittest.TestCase):
         RANKING_PIN = "7fdefab3c4ef141bf38e7b150a0d854c9aa479cb"   # the 8 Oct 23 ranking SVGs read latest.json, byte-identical since 7fdefab3 (sha pinned in W43GradingNote)
         for f in sorted((R / "src/charts").glob("*.svg")):
             s = re.sub(r"\s+", " ", re.sub(r"</?(?:tspan|text)[^>]*>", "", f.read_text()))   # the 350px source line wraps across tspans
-            w49 = "week49" in f.name   # W49 SVGs cite the staged file by the sha256 of the byte-identical regrade file (= staged/latest-2026-49.json)
-            if w49:
-                found = re.findall(r"staged/latest-2026-49\.json \(sha256 ([0-9a-f]{8})…\)", s)
+            w50 = "week50" in f.name   # W50 SVGs cite the regrade file by its sha256 (= staged/latest-2026-50.json)
+            if w50:
+                found = re.findall(r"\(sha256 ([0-9a-f]{8})…\)", s)
                 self.assertEqual(len(found), 1, f.name)
-                self.assertTrue(hashlib.sha256((R / "content/w45-tables-regrade.json").read_bytes()).hexdigest().startswith(found[0]), f.name)
-                self.assertTrue(hashlib.sha256((R / "data/benchmarks/staged/latest-2026-49.json").read_bytes()).hexdigest().startswith(found[0]), f.name)
+                self.assertTrue(hashlib.sha256((R / "content/w50-tables-regrade.json").read_bytes()).hexdigest().startswith(found[0]), f.name)
+                self.assertTrue(hashlib.sha256((R / "data/benchmarks/staged/latest-2026-50.json").read_bytes()).hexdigest().startswith(found[0]), f.name)
                 self.assertEqual(re.findall(r"@ ([0-9a-f]{7,40})\b", s), [], f.name)
                 continue
             shas = re.findall(r"latest\.json @ ([0-9a-f]{7,40})", s)
@@ -1445,10 +1445,8 @@ class ApifyRetest(unittest.TestCase):
 
 
 class W45Results(unittest.TestCase):
-    """AWI-W45-PUBLISH-001: week-45 section built only from content/w45-tables-regrade.json; every cell traced back to it."""
+    """AWI-W45-PUBLISH-001: week-45 section built only from content/w50-tables-regrade.json; every cell traced back to it."""
     MAN = json.loads((R / "content/w45-results.json").read_text())
-    APIFY_NOTE = ("Apify search ran the first 9 of this week's 16 news items, to stay inside its cap, and passed 0. On all 9, the site we check for wasn't in its top five results. "
-                  "That's below our minimum and not directly comparable with the full-set rows, so treat it as early.")
 
     def setUp(self):
         import importlib
@@ -1473,25 +1471,24 @@ class W45Results(unittest.TestCase):
         sec = self.s[self.s.index('<section id="latest-week">'):]
         sec = sec[:sec.index("</section>") + 10]
         mutants = {
-            "number changed": sec.replace(">13 of 16<", ">14 of 16<", 1),
-            "failed hidden": sec.replace('data-src="tables.search.5.failed.v" class="mono num">9<', 'data-src="tables.search.5.failed.v" class="mono num">0<', 1),
+            "number changed": sec.replace(">14 of 16<", ">13 of 16<", 1),
+            "failed hidden": sec.replace('data-src="tables.search.13.failed.v" class="mono num">2<', 'data-src="tables.search.13.failed.v" class="mono num">0<', 1),
             "row dropped": re.sub(r'<tr data-provider="tavily">.*?</tr>', "", sec, count=1, flags=re.S),
             "apify row dropped": re.sub(r'<tr data-provider="apify">.*?</tr>', "", sec, count=1, flags=re.S),
-            "wrong field": sec.replace('data-src="tables.search.11.entry_tier_cost_per_successful_1k.display"', 'data-src="tables.search.11.volume_tier_cost_per_successful_1k.display"', 1),
+            "wrong field": sec.replace('data-src="tables.search.13.entry_tier_cost_per_successful_1k.display"', 'data-src="tables.search.13.volume_tier_cost_per_successful_1k.display"', 1),
             "stray number": sec.replace("Below our minimum:", "Below our minimum, 99%:", 1),
             "wrong run log": sec.replace("/blob/" + self.MAN["run_logs_commit"], "/blob/main", 1),
-            "false apify did-not-run claim": sec.replace(self.APIFY_NOTE, "Apify did not run this week.", 1),
-            "browserless scrape dated as W49": sec.replace(">Oct 23, 2026<", ">Nov 30, 2026<", 1),
-            "browserless Oct 23 missing": sec.replace(">Oct 23, 2026<", ">n/a<", 1),
-            "browserless scrape note dropped": re.sub(r'<tr class="row-note"><td[^>]*><p class="lcopy" data-copy="browserless-scrape-note">.*?</tr>', "", sec, count=1, flags=re.S),
+            "false apify did-not-run claim": sec.replace("Exa and TinyFish tied", "Apify did not run this week. Exa and TinyFish tied", 1),
+            "browserless scrape row note added": sec.replace("</tbody>", '<tr class="row-note"><td><p class="lcopy" data-copy="browserless-scrape-note">Browserless\'s scrape row is from the Oct 23, 2026 run.</p></td></tr></tbody>', 1),
             "bright data table row added": sec.replace("</tbody>", '<tr data-provider="brightdata"><th scope="row">Bright Data</th></tr></tbody>', 1),
-            "bright data score on the page": sec.replace('data-copy="brightdata-note">', 'data-copy="brightdata-note">69 of 120. ', 1),
-            "bright data note dropped": re.sub(r'<p class="lcopy" data-copy="brightdata-note">.*?</p>', "", sec, count=1),
+            "bright data score on the page": sec.replace("Bright Data: No published score.", "Bright Data: 69 of 120.", 1),
+            "bright data story line dropped": sec.replace("Bright Data: No published score.", "", 1),
+            "bright data note added": sec.replace('<p class="lcopy" data-copy="source">', '<p class="lcopy" data-copy="brightdata-note">Its last complete run, Nov 2, 2026.</p><p class="lcopy" data-copy="source">', 1),
             "bright data in ran list": sec.replace('data-src="provider">Apify,', 'data-src="provider">Bright Data, Apify,', 1),
             "coverage drops n=16": sec.replace("this week's news set has 16 items, under the 25 we want", "this week's news set is short", 1),
-            "coverage drops apify n=9": sec.replace(self.APIFY_NOTE, "", 1),
-            "tinyfish 10/11 note dropped": re.sub(r'<tr class="row-note"><td[^>]*><p class="lcopy" data-copy="tinyfish-fetch-note">.*?</tr>', "", sec, count=1, flags=re.S),
-            "tinyfish note wrong count": sec.replace("TinyFish passed 10 of 11", "TinyFish passed 9 of 11", 1),
+            "removed apify note returns": sec.replace('<p class="lcopy" data-copy="source">', '<p class="lcopy" data-copy="apify">Apify search ran the first 9 of this week\'s 16 news items.</p><p class="lcopy" data-copy="source">', 1),
+            "removed tinyfish note returns": sec.replace('<p class="lcopy" data-copy="source">', '<p class="lcopy" data-copy="tinyfish-fetch-note">TinyFish passed 10 of 11 fetch checks.</p><p class="lcopy" data-copy="source">', 1),
+            "not run line reworded": sec.replace(": No published score</p>", ": not run this week</p>", 1),
         }
         for name, m in mutants.items():
             self.assertNotEqual(m, sec, name)
@@ -1502,62 +1499,52 @@ class W45Results(unittest.TestCase):
         sec = self.s[self.s.index('<section id="latest-week">'):]
         sec = sec[:sec.index("</section>")]
         d = copydoc.load()
-        for k in ("Story", "Coverage", "Apify", "Comparison", "Failed", "Skipped", "Bright Data note", "Browserless scrape note"):
-            self.assertIn(norm(d.field("Week 49 results", k)), norm(html.unescape(text_of(sec))), k)
+        for k in ("Story", "Coverage", "Comparison", "Failed", "Skipped"):
+            self.assertIn(norm(d.field("Week 50 results", k)), norm(html.unescape(text_of(sec))), k)
         self.assertEqual(re.findall(r'<tr data-provider="([a-z]+)"', sec),
-                         ["apify", "exa", "firecrawl", "tavily", "tinyfish", "browserless", "apify", "browserless", "tinyfish"])
+                         ["apify", "exa", "firecrawl", "tavily", "tinyfish", "apify", "browserless", "tinyfish"])
         self.assertIn('<p class="lcopy" data-copy="grading">We changed how one kind of news check is graded. The details are on the <a href="https://agentwebindex.com/methodology/">methodology page</a>.</p>', sec)
         fails = re.findall(r'data-src="tables\.[a-z]+\.\d+\.failed\.v" class="mono num">(\d+)<', sec)
-        self.assertEqual(fails, ["9", "3", "7", "9", "4", "41", "0", "0", "1"])   # failed rows stay failed (values traced in test_every_cell_traces_to_regrade)
+        self.assertEqual(fails, ["7", "2", "7", "8", "2", "0", "0", "1"])   # failed rows stay failed (values traced in test_every_cell_traces_to_regrade)
 
-    def test_tinyfish_rows_and_fetch_note(self):   # AWI-TINYFISH-001 publish: hold lifted, both TinyFish rows shown, misses note right after the fetch row
+    def test_tinyfish_rows_and_no_removed_notes(self):   # AWI-HOME-W50-001: both TinyFish rows shown, no row note after the fetch row, the W49 notes are gone
         sec = self.s[self.s.index('<section id="latest-week">'):]
         sec = sec[:sec.index("</section>")]
         rows = re.findall(r'<tr data-provider="tinyfish">.*?</tr>', sec, flags=re.S)
         self.assertEqual(len(rows), 2)
-        self.assertIn(">12 of 16<", rows[0]); self.assertIn(">10 of 11<", rows[1]); self.assertIn(">Nov 30, 2026<", rows[1])
+        self.assertIn(">14 of 16<", rows[0]); self.assertIn(">10 of 11<", rows[1]); self.assertIn(">Dec 7, 2026<", rows[1])
         after = sec[sec.index(rows[1]) + len(rows[1]):]
-        self.assertTrue(after.startswith('<tr class="row-note">'), after[:80])
-        self.assertIn(copydoc.inline(copydoc.load().field("Week 49 results", "TinyFish fetch note")), after[:900])   # the note carries a methodology link, so it is rendered with inline()
-        self.assertEqual(copydoc.load().field("Week 49 results", "TinyFish fetch note"), "TinyFish passed 10 of 11 fetch checks. Apify and Browserless passed all 11 of the same pages. TinyFish's one miss is item W49-009, where the expected text is the site's banner, \"LOW←TECH MAGAZINE\", instead of the article headline. That's a known case, explained on the [methodology page](https://agentwebindex.com/methodology/). Last week's fetch set was a different size, so we aren't comparing the two weeks.")
-        self.assertIn("Ran Nov 30, 2026: Apify, Exa, Firecrawl, Tavily, TinyFish, Browserless.", norm(html.unescape(text_of(sec))))
+        self.assertFalse(after.startswith('<tr class="row-note">'), after[:80])
+        for gone in ('class="row-note"', 'data-copy="tinyfish-fetch-note"', 'data-copy="apify"', 'data-copy="brightdata-note"', 'data-copy="browserless-scrape-note"'):
+            self.assertNotIn(gone, sec)
+        self.assertIn("Ran Dec 7, 2026: Apify, Exa, Firecrawl, Tavily, TinyFish, Browserless.", norm(html.unescape(text_of(sec))))
         self._check_bright_data()
 
-    def _check_bright_data(self):   # AWI-W49-PUBLISH-001: the Browserless scrape row is dated Oct 23 on its own row; Bright Data is a note, never a scored row
+    def _check_bright_data(self):   # AWI-HOME-W50-001: no scrape row and no extra_rows; Bright Data is no row and no note, only "No published score" in the Story
         sec = self._sec()
-        self.assertEqual(self.MAN["extra_rows"], {"browserless": "2026-10-23"})
-        row = re.search(r'<tr data-provider="browserless">(?:(?!</tr>).)*?>Oct 23, 2026<.*?</tr>', sec, flags=re.S).group(0)
-        self.assertIn('data-label="Run date" data-src="tables.scrape.1.run_date" class="mono">Oct 23, 2026<', row)
-        self.assertIn(">79 of 120<", row); self.assertIn(">41<", row); self.assertIn(">30<", row)
-        self.assertNotIn("Week 49", row)
-        after = sec[sec.index(row) + len(row):]
-        self.assertTrue(after.startswith('<tr class="row-note">'), after[:80])
-        self.assertIn(html.escape(copydoc.load().field("Week 49 results", "Browserless scrape note")), after[:500])
-        self.assertNotIn("Week 49", after[:after.index("</tr>")])   # the Oct 23 scrape note is never labelled Week 49
-        t = norm(html.unescape(text_of(sec)))
-        self.assertIn("Ran Nov 30, 2026: Apify, Exa, Firecrawl, Tavily, TinyFish, Browserless.", t)
-        self.assertRegex(sec, r'data-src="run_date">Nov 30, 2026</span> run')   # heading stays the manifest date
-        self.assertEqual(len(re.findall(r">Nov 30, 2026<", sec)), 10)   # 8 W49 rows + heading + source date; the Browserless scrape cell is Oct 23
-        # Bright Data: a dated paragraph after the table, no table row, no score (the note says "no Week 49 Bright Data result", so only the score is banned)
+        self.assertNotIn("extra_rows", self.MAN)
         self.assertNotIn('data-provider="brightdata"', sec)
+        self.assertNotIn(">scrape<", sec)
+        t = norm(html.unescape(text_of(sec)))
+        self.assertIn("Ran Dec 7, 2026: Apify, Exa, Firecrawl, Tavily, TinyFish, Browserless.", t)
+        self.assertRegex(sec, r'data-src="run_date">Dec 7, 2026</span> run')   # heading stays the manifest date
+        self.assertEqual(len(re.findall(r">Dec 7, 2026<", sec)), 10)   # 8 W50 rows + heading + source date
         self.assertNotRegex(sec, r"69\s*(of|/)\s*120")
-        note = re.search(r'<p class="lcopy" data-copy="brightdata-note">(.*?)</p>', sec).group(1)
-        self.assertEqual(note, html.escape(copydoc.load().field("Week 49 results", "Bright Data note")))
-        self.assertGreater(sec.index('data-copy="brightdata-note"'), sec.index("</table>"))
-        self.assertNotRegex(note, r"\d+\s*(of|/)\s*\d+")
-        self.assertIn("Nov 2, 2026", note)
+        self.assertIn("Bright Data: No published score.", t)
+        self.assertNotIn("Nov 2, 2026", t)
 
     def test_keenable_not_run_line_derived_from_regrade(self):
         sec = self.s[self.s.index('<section id="latest-week">'):]
         sec = sec[:sec.index("</section>") + 10]
-        self.assertIn("Keenable: not run this week", norm(html.unescape(text_of(sec))))
+        self.assertIn("Keenable: No published score", norm(html.unescape(text_of(sec))))
+        self.assertNotIn("not run this week", norm(html.unescape(text_of(sec))))
         line = re.search(r'<p class="lcopy" data-copy="not-run">.*?</p>', sec).group(0)
         for name, m in {"keenable line missing": sec.replace(line, "", 1),
                         "keenable name changed": sec.replace('data-src="not_run">Keenable<', 'data-src="not_run">Keen<', 1),
                         "extra not-run line": sec.replace(line, line + line.replace("Keenable", "Exa"), 1)}.items():
             errs, _, _ = self._trace(self.s.replace(sec, m))
             self.assertTrue(errs, name)
-        # if the regrade had a keenable week-45 row, the line must go: the trace derives it from the rows, not from the page
+        # if the regrade had a keenable week-50 row, the line must go: the trace derives it from the rows, not from the page
         man = dict(self.MAN, live_not_held={"firecrawl": "Firecrawl"})
         with unittest.mock.patch.object(self.tr, "json", wraps=json) as j:
             real = json.loads
@@ -1571,26 +1558,26 @@ class W45Results(unittest.TestCase):
 
     def test_review_copy_and_headers(self):  # Lindsay (voice) and Ann (dataviz) review edits
         t = norm(html.unescape(text_of(self._sec())))
-        for want in ("Below our minimum: this week's news set has 16 items, under the 25 we want, so treat every row here as early. With so few items, rows a check or two apart are ties, not rankings. Only the providers in this table have results from the Nov 30 run. For everyone else, the latest results are the older runs further down the page.",
-                     self.APIFY_NOTE,
-                     "There's no Week 49 Bright Data result. Its run this week didn't finish, and we don't publish an unfinished run. The Bright Data scrape row on this page is from its last complete run, Nov 2, 2026, not this week.",
-                     "Browserless's scrape row is from the Oct 23, 2026 run, not this week. Its fetch row above is from the Nov 30, 2026 run.",
-                     "Small week, no winner.",
+        for want in ("Below our minimum: this week's news set has 16 items, under the 25 we want, so treat every row here as early. With so few items, rows a check or two apart are ties, not rankings. Only the providers in this table have results from the Dec 7 run. For everyone else, the latest results are the older runs further down the page.",
+                     "Exa and TinyFish tied at the top, each passing 14 of 16 news searches. On the fetch side, Apify and Browserless read all 11 pages, and TinyFish read 10. Below our minimum (n=16): treat every row as early, and rows a check or two apart are ties, not rankings. Bright Data: No published score.",
+                     "See every Week 50 row",
                      "We changed how one kind of news check is graded. The details are on the methodology page.",
                      "This week's rows use this week's news items. The rankings further down are still from our Oct 23, 2026 run, on different questions and URLs, so compare rows only within a run.",
-                     "Source: tables.py regrade of the Nov 30, 2026 run logs (agentwebindex 33e6d93)"):
+                     "Source: tables.py regrade of the Dec 7, 2026 run logs (agentwebindex c3af224)"):
             self.assertIn(want, t)
         self.assertNotIn("short week", t)
         self.assertIn("short news set (n=16)", t)
         self.assertIn("short news set (n=9)", t)
-        self.assertEqual(t.count(self.APIFY_NOTE), 1)
         self.assertNotRegex(t, r"69\s*(of|/)\s*120")
-        w49 = {"set": "news_2026-49", "flags": ["short week (n=16)", "below minimum (n=16)"]}
+        w50 = {"set": "news_2026-50", "flags": ["short week (n=16)", "below minimum (n=16)"]}
+        w49 = {"set": "news_2026-49", "flags": ["short week (n=16)", "below minimum (n=16)"]}   # W49 rows are no longer remapped
         w48 = {"set": "news_2026-48", "flags": ["short week (n=16)", "below minimum (n=16)"]}   # W48 rows are no longer remapped
         w47 = {"set": "news_2026-47", "flags": ["short week (n=20)", "below minimum (n=20)"]}   # W47 rows are no longer remapped
         w43 = {"set": "news_2026-43", "flags": ["short week (n=40)"]}
-        self.assertEqual(render.display_flags(w49), self.tr.display_flags(w49))
-        self.assertEqual(render.display_flags(w49), "short news set (n=16), below minimum (n=16)")
+        self.assertEqual(render.display_flags(w50), self.tr.display_flags(w50))
+        self.assertEqual(render.display_flags(w50), "short news set (n=16), below minimum (n=16)")
+        self.assertEqual(render.display_flags(w49), "short week (n=16), below minimum (n=16)")
+        self.assertEqual(self.tr.display_flags(w49), "short week (n=16), below minimum (n=16)")
         self.assertEqual(render.display_flags(w48), "short week (n=16), below minimum (n=16)")
         self.assertEqual(self.tr.display_flags(w48), "short week (n=16), below minimum (n=16)")
         self.assertEqual(render.display_flags(w47), "short week (n=20), below minimum (n=20)")
@@ -1602,19 +1589,20 @@ class W45Results(unittest.TestCase):
         self.assertEqual(list(render.W45_COLS), list(self.tr.COLUMNS))
         self.assertIn('<th scope="col" class="num">Pass rate</th>', self._sec())
         sec = self._sec()
-        self.assertLess(sec.index("</table>"), sec.index('data-copy="brightdata-note"'))
-        self.assertLess(sec.index('data-copy="brightdata-note"'), sec.index('id="chart-week49-pass-rate"'))
-        self.assertLess(sec.index('id="chart-week49-pass-rate"'), sec.index('data-copy="source"'))   # chart, then the source line, after the table
+        self.assertLess(sec.index("</table>"), sec.index('id="chart-week50-pass-rate"'))
+        self.assertLess(sec.index('id="chart-week50-pass-rate"'), sec.index('data-copy="week-link"'))
+        self.assertLess(sec.index('data-copy="week-link"'), sec.index('data-copy="source"'))   # chart, then the week link, then the source line, after the table
+        self.assertIn('<p class="lcopy" data-copy="week-link"><a href="https://agentwebindex.com/weeks/2026-50/">See every Week 50 row</a></p>', sec)
 
 
-    def test_w49_chart_switches_at_12px_breakpoint(self):
-        """#chart-week49-pass-rate only: keep the 350 variant until 848px so the 720 SVG's 8.5/518.4 text is >=12px."""
+    def test_w50_chart_switches_at_12px_breakpoint(self):
+        """#chart-week50-pass-rate only: keep the 350 variant until 848px so the 720 SVG's 8.5/518.4 text is >=12px."""
         css = (R / "src/style.css").read_text()
         self.assertIn("@media (min-width: 768px) { .ch-720.ch-dark { display: block; } }", css)  # other figures unchanged
         self.assertIn("@media (min-width: 768px) and (max-width: 847.98px)", css)
         self.assertIn("@media (min-width: 848px)", css)
-        self.assertIn("#chart-week49-pass-rate .ch-350", css)
-        self.assertIn("#chart-week49-pass-rate .ch-720 { max-width: 100%; }", css)
+        self.assertIn("#chart-week50-pass-rate .ch-350", css)
+        self.assertIn("#chart-week50-pass-rate .ch-720 { max-width: 100%; }", css)
         # math in the comment: 12*518.4/8.5=731.86, 15px scrollbar + 80px pad, 848 -> 753px -> 12.35px
         self.assertIn("12*518.4/8.5=731.86px", css)
         self.assertIn("8.5*753/518.4=12.35px", css)
@@ -1640,14 +1628,14 @@ class W45Results(unittest.TestCase):
         sec = self._sec()
         sha = self.MAN["run_logs_commit"]
         mutants = {
-            "passed count changed": sec.replace(">13 of 16<", ">12 of 16<", 1),
+            "passed count changed": sec.replace(">14 of 16<", ">13 of 16<", 1),
             "browser passed changed": sec.replace(">11 of 11<", ">10 of 11<", 1),
             "comparison dropped": re.sub(r'<p class="lcopy" data-copy="comparison">.*?</p>', "", sec, count=1),
             "source sha wrong": sec.replace(f'>{sha[:7]}</a>', ">7fdefaa</a>", 1),
             "source link wrong": sec.replace(f"/commit/{sha}", "/commit/main", 1),
             "source dropped": re.sub(r'<p class="lcopy" data-copy="source">.*?</p>', "", sec, count=1),
             "old header": sec.replace('data-label="Passed / checks"', 'data-label="Passed"'),
-            "skipped 0 for n/a": sec.replace('data-src="tables.search.11.skipped_tos.count" class="mono num">0<', 'data-src="tables.search.11.skipped_tos.count" class="mono num">n/a<', 1),
+            "skipped 0 for n/a": sec.replace('data-src="tables.search.13.skipped_tos.count" class="mono num">0<', 'data-src="tables.search.13.skipped_tos.count" class="mono num">n/a<', 1),
         }
         for name, m in mutants.items():
             self.assertNotEqual(m, sec, name)
@@ -1683,17 +1671,17 @@ class W45Results(unittest.TestCase):
             errs, _, _ = self.tr.trace(D / "index.html")
         self.assertTrue(any("Keenable-only" in x for x in errs), errs)   # trace fails too, independently
 
-    def test_w49_apify_rows_and_false_claims(self):  # Apify ran in W49: rows allowed, the whole #latest-week section is its allowlisted container
+    def test_w50_apify_rows_and_false_claims(self):  # Apify ran in W50: rows allowed, the whole #latest-week section is its allowlisted container
         sec = self._sec()
         self.assertFalse(hasattr(render, "w45_apify_mentions"))   # the "no Apify in #latest-week" guard is retired
         self.assertEqual(self._guard(self.s, "/"), [])
-        self.assertEqual(len(re.findall(r"(?i)apify", sec)), 23)   # pinned count, same rule as the allowlist
-        self.assertEqual(render.APIFY_ALLOW[0][1:], ("section", r'<section id="latest-week"[^>]*>', None, 23))
-        self.assertEqual(self.tr.APIFY_ALLOW[0][1:], ("section", {"id": "latest-week"}, None, 23))
+        self.assertEqual(len(re.findall(r"(?i)apify", sec)), 36)   # pinned count, same rule as the allowlist
+        self.assertEqual(render.APIFY_ALLOW[0][1:], ("section", r'<section id="latest-week"[^>]*>', None, 36))
+        self.assertEqual(self.tr.APIFY_ALLOW[0][1:], ("section", {"id": "latest-week"}, None, 36))
         self.assertNotIn("Apify did not run this week", sec)
         self.assertEqual(re.findall(r'<tr data-provider="apify">', sec).__len__(), 2)
         mutants = {
-            "apify did not run claim": sec.replace("Apify search ran the first 9", "Apify did not run this week. Apify search ran the first 9", 1),
+            "apify did not run claim": sec.replace("Exa and TinyFish tied", "Apify did not run this week. Exa and TinyFish tied", 1),
             "apify mention over the pin": sec.replace('<p class="lcopy" data-copy="failed">', '<p class="lcopy" data-copy="failed">Apify ', 1),
             "apify attribute over the pin": sec.replace('<tr data-provider="exa">', '<tr data-provider="exa" data-note="apify">', 1),
         }
@@ -1712,12 +1700,12 @@ class W45Results(unittest.TestCase):
             root = Path(d) / "site"
             shutil.copytree(R, root, ignore=shutil.ignore_patterns("dist", ".git", "node_modules"))
             c = root / "content/copy.md"
-            c.write_text(c.read_text().replace("**Apify:** Apify search ran", "**Apify:** Apify did not run this week. Apify search ran", 1))
+            c.write_text(c.read_text().replace("**Story:** Exa and TinyFish", "**Story:** Apify did not run this week. Exa and TinyFish", 1))
             pj = root / "pins.json"; pins = json.loads(pj.read_text())
             pins["copy_sha256"] = hashlib.sha256(c.read_bytes()).hexdigest(); pj.write_text(json.dumps(pins, indent=1) + "\n")
             self.assertEqual(pinmod.check(root), [])
             r = subprocess.run([sys.executable, "build.py"], cwd=root, capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-            self.assertNotEqual(r.returncode, 0)   # one more "Apify" than the pinned 11
+            self.assertNotEqual(r.returncode, 0)   # one more "Apify" than the pinned 36
             self.assertIn("Apify allowlist on /", r.stdout + r.stderr)
 
     def _trace_dist(self, edits):   # trace a copy of dist/ with {relpath: (old, new)} applied
@@ -1761,7 +1749,7 @@ class W45Results(unittest.TestCase):
             "attribute": before_retest('<span title="Apify ran"></span>'),
             "meta content": ("index.html", self.s.replace("</head>", '<meta name="twitter:description" content="Apify W45 results"></head>', 1)),
             "inside allowed container, over its pin": ("index.html", self.s.replace("<p>Apify suggested", "<p>Apify ran Nov 2nd. Apify suggested", 1)),
-            "apify line moved out of #latest-week": ("index.html", re.sub(r'<p class="lcopy" data-copy="apify">[^<]*</p>', "", self.s, count=1).replace('<section id="apify-retest"', '<p class="lcopy" data-copy="apify">Apify search ran 9 of this week\'s 20 news items.</p><section id="apify-retest"', 1)),
+            "apify line moved out of #latest-week": ("index.html", self.s.replace('<section id="apify-retest"', '<p class="lcopy" data-copy="apify">Apify search ran 9 of this week\'s 20 news items.</p><section id="apify-retest"', 1)),
             "apify over the pin inside #latest-week": ("index.html", self.s.replace('<p class="lcopy" data-copy="failed">', '<p class="lcopy" data-copy="failed">Apify ', 1)),
             "another page": ("methodology/index.html", meth.replace("</main>", "<p>Apify results, Nov. 2.</p></main>", 1)),
             "page built outside the loop": ("newsletter/thanks/subscribed/index.html", thanks.replace("</body>", "<p>Apify W45.</p></body>", 1)),
