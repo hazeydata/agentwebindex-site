@@ -503,7 +503,7 @@ def check_signup(cdp, base, errs):
 
 
 # Stand-in for gc.zgo.at/count.js (the box has no network): it beacons a superset of what GoatCounter sends -- the
-# path through the page's own window.goatcounter.path, plus search, hash, referrer and title -- to the data-goatcounter endpoint.
+# path (through window.goatcounter.path when the page defines one), plus search, hash, referrer and title -- to the data-goatcounter endpoint.
 GC_STUB = """(function(){var g=window.goatcounter||{};var p=location.pathname+location.search+location.hash;if(typeof g.path==='function')p=g.path(p);
 var s=document.querySelector('script[data-goatcounter]');var ep=(s&&s.getAttribute('data-goatcounter'))||'https://gc.zgo.at/count';
 new Image().src=ep+'?p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer)+'&t='+encodeURIComponent(document.title)+'&u='+encodeURIComponent(location.href);})();"""
@@ -600,7 +600,7 @@ def check_signup_goatcounter(cdp, errs):
                 hit = [f for f in forms if f and f in blob]
                 if hit:
                     errs.append(f"third-party request carries the email: {x['url'][:120]} (matched {hit[0]!r})")
-        others = sorted({urllib.parse.urlsplit(x["url"]).hostname for x in seen} - {"gc.zgo.at", "openmillage.goatcounter.com"})
+        others = sorted({urllib.parse.urlsplit(x["url"]).hostname for x in seen} - {"gc.zgo.at", "agentwebindex.goatcounter.com"})
         if others:
             errs.append(f"unexpected third-party hosts requested: {others}")
         print(f"browser_check: GoatCounter (R3): {n} submits ok with gc.zgo.at blocked/stubbed, JS on/off; {len(seen)} third-party requests, 0 carry the email"

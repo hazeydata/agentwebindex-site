@@ -41,5 +41,5 @@
   "data/spend/2026-10-quota.json": "5a98ebbdbf6e61a3ef0174ea0cd37aff1e3377618760448e5c45793ad3d4a534"
  },
  "llms_txt_sha256": "b92dfc0d2540fcf5d43e52c6089909c3dcbbd239b36c6ae5940f5c994ca8cca2",
- "goatcounter_snippet": "<script>window.goatcounter = {path: function(p){return '/awi' + p}}</script><script data-goatcounter=\"https://openmillage.goatcounter.com/count\" async src=\"https://gc.zgo.at/count.js\"></script>"
+ "goatcounter_snippet": "<script data-goatcounter=\"https://agentwebindex.goatcounter.com/count\" async src=\"https://gc.zgo.at/count.js\"></script>"
 }

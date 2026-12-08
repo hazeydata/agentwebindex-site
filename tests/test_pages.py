@@ -451,6 +451,9 @@ class Site(unittest.TestCase):
                 self.assertNotEqual(foot.search(page(path)).group(0), foot.search(f.read_text()).group(0))
                 if path == "/":
                     a, b = (re.sub(r'<section id="latest-week">.*?</section>', "", t, count=1, flags=re.S) for t in (a, b))
+                gc = re.compile(r'(?:<script>window\.goatcounter = \{path: function\(p\)\{return \'/awi\' \+ p\}\}</script>)?<script data-goatcounter="https://(?:openmillage|agentwebindex)\.goatcounter\.com/count" async src="https://gc\.zgo\.at/count\.js"></script>')
+                self.assertEqual((len(gc.findall(a)), len(gc.findall(b))), (1, 1), path)
+                a, b = gc.sub("", a), gc.sub("", b)
                 if path == "/prices/":
                     b = wrap.sub(r"\1", b)
                 if path == "/methodology/":
