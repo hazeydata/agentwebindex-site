@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T09:23:38+00:00",
+ "generated_at": "2026-12-15T09:24:42+00:00",
  "providers": [
   {
    "provider": "exa",
    "status": "ok",
    "http": 200,
-   "n_prices": 29,
+   "n_prices": 30,
    "error": null,
    "changed": false
   },
@@ -15,7 +15,7 @@
    "http": 200,
    "n_prices": 3,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "brave",
@@ -103,7 +103,7 @@
    "http": 200,
    "n_prices": 25,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "steel",
@@ -127,7 +127,7 @@
    "http": 200,
    "n_prices": 11,
    "error": null,
-   "changed": false
+   "changed": true
   }
  ]
 }
