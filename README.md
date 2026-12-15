@@ -94,7 +94,7 @@ newline stays; if AC19 is ever reworded to ignore whitespace-separated closings,
 - `sync_data.sh` also drops the held provider's price files and its `index.json` entry via `tools/strip_held.py` (exact id, not a pattern or glob; prints on every run, including when nothing was dropped; `tests/test_sync_data.py`). Lucille 2, Dec 7, 2026, 11:52 AM ET, kept the strip on those three conditions. To lift the hold later, delete the one `python3 tools/strip_held.py` line in `sync_data.sh`.
 
 ## Week 51 staging (AWI-W51-BASE-RUN-001, staged; not deployed)
-- Data pin: agentwebindex pull/71 head `38fc1cf7` (staged `latest-2026-51.json`). Re-pin to the #71 merge sha before any deploy.
+- Data pin: agentwebindex#71 merge `f436d74b` (staged `latest-2026-51.json`).
 - The provider pages and week pages read `content/w51-tables-regrade.json` (manifest keys `pages_regrade_file`, `pages_regrade_sha256`, `pages_regrade_source`, re-added; `pages_doc()` in `pages.py`; sha256 checked by `pins.check()`). `/weeks/2026-51/` is new.
 - The home `section#latest-week` stays on Week 50 (`regrade_file`, `content/w50-tables-regrade.json`); `tools/check_w50_numbers.py` and the W50 charts are unchanged.
 - Firecrawl was not run in W51 (plan cancelled Dec 14). It appears on `/weeks/2026-51/` as "Not run" via `content/week-status.json`, and `tests/test_pages.py` (`test_week_51_firecrawl_not_run`) checks that entry against the regrade's `not_run` list. There are no W51 Firecrawl cells.

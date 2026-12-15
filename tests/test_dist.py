@@ -414,8 +414,8 @@ class Pins(unittest.TestCase):
         self.assertEqual(missing, [])
         self.assertIn(f"tests/test_dist.py:{proof_map.defs('tests/test_dist.py')['test_nav_top_exactly_four_links']}", text)
 
-    def test_real_repo_at_38fc1cf7_builds_and_check_is_ok(self):  # R8 pass case
-        self.assertEqual(PINS["data"], "38fc1cf7752b843ba09d90e35e2d896e41a4f299")
+    def test_real_repo_at_f436d74b_builds_and_check_is_ok(self):  # R8 pass case
+        self.assertEqual(PINS["data"], "f436d74bfcea6bab0b4fef40786aa5286633c6aa")
         self.assertEqual(pinmod.source_sha(R), PINS["data"])
         self.assertEqual(pinmod.check(R), [])
         with tempfile.TemporaryDirectory(prefix="awi-pin.") as t:
