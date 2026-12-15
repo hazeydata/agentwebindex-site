@@ -2,10 +2,10 @@
  "provider": "apify",
  "name": "Apify",
  "url": "https://apify.com/pricing",
- "fetched_at": "2026-12-07T09:23:38+00:00",
+ "fetched_at": "2026-12-14T09:27:42+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "76052b402a8d5feb0fdf5a49dd132925a3b2cd2aee92a56eabdbae2af1aa8277",
+ "text_sha256": "2bd23ef3d0d02ba0c9ede56e4002b48a3972ee6743e8da30dd94021700d2457f",
  "text_lines": 584,
  "prices_found": [
   "$0",
@@ -70,7 +70,7 @@
   "$999 / month"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-06T09:18:07+00:00",
+  "previous_fetched_at": "2026-12-13T09:21:35+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": []

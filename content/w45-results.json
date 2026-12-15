@@ -7,6 +7,9 @@
  "regrade_sha256": "4a69de3372c3b0a4be0e9dedd16ffc3519d1722e3adbd0324aae2bbde379a6d2",
  "regrade_source": "AWI-W50-BASE-RUN-001: python -m awibench.tables at agentwebindex#70 merge c3af224ed71f13392bc1d81b1c9d7376ab1612b5; unfiltered staged/latest-2026-50.json, vendored byte-identical.",
  "regrade_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
+ "pages_regrade_file": "content/w51-tables-regrade.json",
+ "pages_regrade_sha256": "f44bbb4bbd147a9bc6d80007cd4163f6def5e6f8e97eeb2025ca6470d86858af",
+ "pages_regrade_source": "AWI-W51-BASE-RUN-001: python -m awibench.tables at agentwebindex pull/71 head 38fc1cf7752b843ba09d90e35e2d896e41a4f299; byte-identical to data/benchmarks/staged/latest-2026-51.json. Used only by the provider pages and week pages (pages.py); the home latest-week section stays on regrade_file (Week 50).",
  "run_logs_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
  "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/70",
  "live_not_held": {
