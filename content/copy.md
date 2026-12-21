@@ -57,17 +57,16 @@ Weekly news sets, before the frozen sets, plus Apify and Browserless browser run
 Apify suggested a fairer setup, so on Oct 26 we reran their tools on that week's 21 news items. Their RAG Web Browser search got a longer timeout (240 seconds per request), and we added their Web Fetch tool for reading pages. In one run, Web Fetch passed 19 of 21 and RAG search passed 16 of 21, with no timeouts. That set is short, below our usual minimum of 25 items, so treat these numbers as preliminary. Thanks to Apify for the nudge. My bots and I run this benchmark, and feedback like this makes it better.
 **Caption:** Preliminary: one run per setup on a short 21-item set. No earlier Apify run used these items, so there is no before-and-after comparison.
 
-## Week 50 results
-<!-- Source: AWI-W50-BASE-RUN-001 / AWI-HOME-W50-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-50.json (sha 4a69de33, agentwebindex merge c3af224e). Same slots as the live Week 49 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. The numbers table in the source copy file is for the staged-PR check only and does not go on the page. -->
-**Title:** Week 50 results
-**Ran:** Ran Dec 7, 2026:
+## Week 52 results
+<!-- Source: AWI-W52-BASE-RUN-001 / AWI-HOME-W52-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-52.json (sha 174dce83, agentwebindex merge c9a6fff3). Same slots as the Week 50 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. -->
+**Title:** Week 52 results
+**Ran:** Ran Dec 21, 2026:
 **Not run:** No published score
 **Prior run:** Prior run:
-**Story:** Exa and TinyFish tied at the top, each passing 14 of 16 news searches. On the fetch side, Apify and Browserless read all 11 pages, and TinyFish read 10. Below our minimum (n=16): treat every row as early, and rows a check or two apart are ties, not rankings. Bright Data: No published score.
-**Coverage:** Below our minimum: this week's news set has 16 items, under the 25 we want, so treat every row here as early. With so few items, rows a check or two apart are ties, not rankings. Only the providers in this table have results from the Dec 7 run. For everyone else, the latest results are the older runs further down the page.
+**Story:** Exa passed 25 of 28 news searches, and TinyFish passed 23 of 28. On the fetch side, Browserless read all 20 pages and Apify read 19 of 20. Every row except Apify search is flagged short week (n=28). Apify search ran only 9 of the 28 news rows and passed 2 of 9, flagged short week (n=9), below minimum (n=9). Bright Data: No published score. Firecrawl: Not run.
 **Comparison:** This week's rows use this week's news items. The rankings further down are still from our Oct 23, 2026 run, on different questions and URLs, so compare rows only within a run.
 **Grading:** We changed how one kind of news check is graded. The details are on the [methodology page](https://agentwebindex.com/methodology/).
-**Week link:** [See every Week 50 row](https://agentwebindex.com/weeks/2026-50/)
+**Week link:** [See every Week 52 row](https://agentwebindex.com/weeks/2026-52/)
 **Source:** Source: tables.py regrade of the {date} run logs (agentwebindex {sha})
 **Failed:** Failed checks stay failed. We do not rerun or drop them, and every pass rate counts every check we attempted.
 **Skipped:** Skipped (terms) means URLs we never called because the provider's terms are unclear for them. They count as neither passed nor failed.

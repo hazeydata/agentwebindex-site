@@ -25,7 +25,7 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 LATEST = json.loads((R / "data/benchmarks/latest.json").read_text())
 MAN = json.loads((R / "content/w45-results.json").read_text())
-GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W51-BASE-RUN-001: provider pages and week pages read the pinned W52 regrade file; the home stays on the W50 regrade_file
+GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W51-BASE-RUN-001: provider pages and week pages read the pinned W52 regrade file; the home reads the same W52 file (regrade_file)
 PINS = json.loads((R / "pins.json").read_text())
 PRICING = P.load_pricing(R / "data/_upstream/pricing.yaml")
 DOC = copydoc.load()
@@ -204,7 +204,7 @@ class Allocation(unittest.TestCase):
                 self.assertNotIn((cells["Category"], r["attrs"]["data-provider"], cells["Set"], cells["Run date"]),
                                  {(c, p, st, render.day_label(d)) for c, p, st, d in WITHHELD}, path)
             self.assertIsNone(re.search(r"69\s*(?:/|of)\s*120", text(s)), path)
-        self.assertEqual(subprocess.run([sys.executable, "tools/check_w50_numbers.py"], cwd=R, capture_output=True).returncode, 0)
+        self.assertEqual(subprocess.run([sys.executable, "tools/check_w52_numbers.py"], cwd=R, capture_output=True).returncode, 0)
 
     def test_ac12_week_attribution(self):
         for w in week_plan():
@@ -220,24 +220,27 @@ class Allocation(unittest.TestCase):
 
 
 class PagesRegrade(unittest.TestCase):
-    """AWI-HOME-W50-001: the home latest-week section reads the Week 50 regrade file (regrade_file); AWI-W51-BASE-RUN-001: provider pages and week pages read pages_regrade_file (Week 51)."""
-    def test_pin_and_superset_of_week_49(self):
+    """AWI-HOME-W52-001: the home latest-week section, the provider pages and the week pages all read the Week 52 regrade file (regrade_file == pages_regrade_file)."""
+    def test_pin_and_superset_of_week_50(self):
         raw = (R / MAN["regrade_file"]).read_bytes()
+        self.assertEqual(MAN["regrade_file"], "content/w52-tables-regrade.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["regrade_sha256"])
-        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-50.json").read_bytes())
-        w49, w50 = keyed(json.loads((R / "data/benchmarks/staged/latest-2026-49.json").read_text())), keyed(json.loads(raw))
-        for k, r in w49.items():
-            self.assertIn(k, w50, k)
-            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w50[k]["passed"]), v(w50[k]["attempted"])), k)
+        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-52.json").read_bytes())
+        self.assertEqual((MAN["week"], MAN["run_date"]), ("2026-52", "2026-12-21"))
+        self.assertEqual(MAN["run_logs_commit"], MAN["regrade_commit"])
+        w50, w52 = keyed(json.loads((R / "data/benchmarks/staged/latest-2026-50.json").read_text())), keyed(json.loads(raw))
+        for k, r in w50.items():
+            self.assertIn(k, w52, k)
+            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w52[k]["passed"]), v(w52[k]["attempted"])), k)
 
     def test_pages_regrade_is_week_52_and_superset_of_weeks_50_and_51(self):
         raw = (R / MAN["pages_regrade_file"]).read_bytes()
         self.assertEqual(MAN["pages_regrade_file"], "content/w52-tables-regrade.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["pages_regrade_sha256"])
         self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-52.json").read_bytes())
-        self.assertEqual(MAN["regrade_file"], "content/w50-tables-regrade.json")
+        self.assertEqual(MAN["regrade_file"], MAN["pages_regrade_file"])
         w52 = keyed(json.loads(raw))
-        for earlier in (MAN["regrade_file"], "data/benchmarks/staged/latest-2026-51.json"):
+        for earlier in ("data/benchmarks/staged/latest-2026-50.json", "data/benchmarks/staged/latest-2026-51.json"):
             for k, r in keyed(json.loads((R / earlier).read_text())).items():
                 self.assertIn(k, w52, k)
                 self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w52[k]["passed"]), v(w52[k]["attempted"])), k)
@@ -527,7 +530,7 @@ class Guards(unittest.TestCase):
         gone = [x for x in base if x not in now]
         latest = ("/", "section", r'<section id="latest-week"[^>]*>', None)
         self.assertEqual(gone, [x for x in base if x[0] == "/prices/" or x[:4] == latest])
-        self.assertEqual([x for x in now if x[:4] == latest], [latest + (36,)])
+        self.assertEqual([x for x in now if x[:4] == latest], [latest + (30,)])
         gone = [x for x in gone if x[:4] != latest]
         self.assertEqual([x[:4] + (x[4] - 1,) for x in now if x[0] == "/prices/"], gone)
         self.assertTrue(all(x[0] in new_paths() or x[0] == "/prices/" for x in now if x not in base and x[:4] != latest))

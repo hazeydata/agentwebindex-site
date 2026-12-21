@@ -224,7 +224,7 @@ def section_run(ctx):
     rows = "".join(results_row(ctx, r) for r in run_rows(ctx))
     bullets = "".join(f"<li><b>{e(a)}</b>{' ' + e(b) if b else ''}</li>" for a, b in findings(ctx))
     return ('<section id="run"><div class="wrap"><div class="col">'
-            f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 50 results", "Prior run"))} {e(day_label(ctx.latest["run_date"]))}</p>'
+            f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 52 results", "Prior run"))} {e(day_label(ctx.latest["run_date"]))}</p>'
             f'<h2>Results, {e(day_label(ctx.latest["run_date"]))} run</h2>'
             f'<p class="lcopy">{e(intro_sentence(ctx))}</p><p class="lcopy strong">{e(headline_sentence(ctx))}.</p></div>'
             f'<div class="rows" role="list">{rows}</div>'
@@ -402,7 +402,7 @@ def w45_head():
 
 
 def section_w45(ctx):
-    """Week 45 results (AWI-W45-PUBLISH-001; no latency column: AC19 keeps latency off Results): every number from content/w50-tables-regrade.json; coverage said plainly in copy."""
+    """Week 45 results (AWI-W45-PUBLISH-001; no latency column: AC19 keeps latency off Results): every number from content/w52-tables-regrade.json; week-level coverage text is not rendered (Week 52 meets the 25-item minimum)."""
     d = ctx.doc
     rows = w45_rows(ctx)
     ran = []
@@ -420,10 +420,10 @@ def section_w45(ctx):
     head = w45_head()
     meta, _ = w45_doc(ctx)
     ran_ids = {r["provider"] for _, _, r in rows}
-    not_run = "".join(f'<p class="lcopy" data-copy="not-run"><span data-src="not_run">{e(nm)}</span>: {e(d.field("Week 50 results", "Not run"))}</p>'
+    not_run = "".join(f'<p class="lcopy" data-copy="not-run"><span data-src="not_run">{e(nm)}</span>: {e(d.field("Week 52 results", "Not run"))}</p>'
                       for pid, nm in (meta.get("live_not_held") or {}).items() if pid not in ran_ids)   # derived from the regrade rows, never typed
-    paras = not_run + "".join(f'<p class="lcopy" data-copy="{k.lower()}">{inline(d.field("Week 50 results", k))}</p>' for k in ("Grading", "Coverage", "Failed", "Skipped"))
-    f = lambda k: d.field("Week 50 results", k)
+    paras = not_run + "".join(f'<p class="lcopy" data-copy="{k.lower()}">{inline(d.field("Week 52 results", k))}</p>' for k in ("Grading", "Failed", "Skipped"))
+    f = lambda k: d.field("Week 52 results", k)
     samples = "".join(" " + e(f("Sample")).replace("{provider}", f'<span data-src="sample_provider:{k}">{e(nm)}</span>')
                       .replace("{n}", f'<span data-src="sample_n:{k}">{n}</span>').replace("{total}", f'<span data-src="sample_total:{k}">{t}</span>') + "."
                       for k, nm, n, t in w45_samples(ctx))
@@ -434,10 +434,10 @@ def section_w45(ctx):
     source = (f'<p class="lcopy" data-copy="source">' + e(f("Source")).replace("{date}", f'<span data-src="source_date">{e(day_label(day)) if day else ""}</span>')
               .replace("{sha}", f'<a data-src="run_logs_commit" href="{DATA_REPO}/commit/{e(sha)}">{e(sha[:7])}</a>') + '</p>')
     return ('<section id="latest-week"><div class="wrap"><div class="col">'
-            f'<h2>{e(d.field("Week 50 results", "Title"))}, <span data-src="run_date">{e(day_label(day)) if day else ""}</span> run</h2>'
-            f'<p class="lcopy" data-copy="ran">{e(d.field("Week 50 results", "Ran"))} <span data-src="provider">{e(", ".join(ran))}</span>.</p>{story}{paras}</div>'
+            f'<h2>{e(d.field("Week 52 results", "Title"))}, <span data-src="run_date">{e(day_label(day)) if day else ""}</span> run</h2>'
+            f'<p class="lcopy" data-copy="ran">{e(d.field("Week 52 results", "Ran"))} <span data-src="provider">{e(", ".join(ran))}</span>.</p>{story}{paras}</div>'
             f'<div class="tablewrap"><table class="dt" id="w45-table"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
-            f'<figure class="chart" id="chart-week50-pass-rate">{chart_svgs(ctx, "week50-pass-rate")}</figure>'
+            f'<figure class="chart" id="chart-week52-pass-rate">{chart_svgs(ctx, "week52-pass-rate")}</figure>'
             f'<div class="col">{week_link}{source}</div></div></section>')
 
 
@@ -451,13 +451,13 @@ def outside_w45_claims(page):
     return [m.group(0) for m in re.finditer(r"(?i)\bthis week\b.{0,40}|.{0,40}\bthis week\b", text)]
 
 
-# Kitty t4: where "Apify" may appear in the built site. Apify ran in week 50, so the whole #latest-week section is allowed;
+# Kitty t4: where "Apify" may appear in the built site. Apify ran in week 52, so the whole #latest-week section is allowed;
 # every other mention must sit in one of these containers, which hold prior-run (Oct 19-26) data or prices. Each entry is
 # (page, tag, opening-tag regex, inside, mentions): `inside` is the (tag, id) of the container it must sit in (or None) and
 # `mentions` pins how many times "apify" occurs in it, so new text inside an allowed container also fails.
 # Anything else, in text, attributes, <meta>, comments, <noscript> or scripts, fails the build. trace_w45.py keeps its own copy.
 APIFY_ALLOW = (
-    ("/", "section", r'<section id="latest-week"[^>]*>', None, 36),   # Apify ran in W50: whole section: 36 = 4 in visible text (2 table cells, Story, Ran) + 4 in row markup + 8 in the 4 wrapper aria-labels (2 each) + 20 in the 4 inlined W50 chart SVGs (5 each)
+    ("/", "section", r'<section id="latest-week"[^>]*>', None, 30),   # Apify ran in W52: whole section: 30 = 6 in visible text (Ran, 3 in Story, 2 table cells) + 4 in row markup (2 data-provider, 2 run-log URLs) + 8 in the 4 wrapper aria-labels (2 each) + 12 in the 4 inlined W52 chart SVGs (3 each)
     ("/", "section", r'<section id="apify-retest"[^>]*>', None, 9),         # Oct 26 prior-run retest
     ("/", "figure", r'<figure[^>]* id="chart-pass-rate"[^>]*>', None, 12),  # Oct 23 charts; Lucille 2 accepted DEFAULTS.md footnotes
     ("/", "figure", r'<figure[^>]* id="chart-cost"[^>]*>', None, 8),        # Oct 23 charts; Lucille 2 accepted DEFAULTS.md footnotes
@@ -542,7 +542,7 @@ def section_retest(ctx):
     src = "/assets/retest/" + Path(meta["chart"]).name
     src350 = "/assets/retest/" + Path(meta["chart_350"]).name   # 350px variant like the weekly charts (252-unit viewBox shown at 350px)
     y, mo, dd = (int(t) for t in RETEST.rsplit("-", 3)[1:])   # the retest's run date is in its pinned content name
-    prior = f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 50 results", "Prior run"))} {MONTHS[mo - 1]} {dd}, {y}</p>'
+    prior = f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 52 results", "Prior run"))} {MONTHS[mo - 1]} {dd}, {y}</p>'
     return (f'<section id="apify-retest" class="retest"><div class="wrap"><div class="col">{prior}<h3>{e(title)} <span class="pill">Preliminary</span></h3>'
             f'<p>{inline(para)}</p></div><figure class="retest-fig"><picture><source media="(max-width: 959.98px)" srcset="{src350}">'
             f'<img src="{src}" alt="{e(meta["alt"], quote=True)}" width="768" height="432" loading="lazy"></picture>'
@@ -595,7 +595,7 @@ def every_row(ctx):
 
 
 def section_details(ctx):
-    prior = f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 50 results", "Prior run"))} {e(day_label(ctx.latest["run_date"]))}</p>'
+    prior = f'<p class="prior-run pill" data-prior-run>{e(ctx.doc.field("Week 52 results", "Prior run"))} {e(day_label(ctx.latest["run_date"]))}</p>'
     return f'<section id="details"><div class="wrap"><div class="col">{prior}<h2>Details</h2></div>{earlier_runs(ctx)}{every_row(ctx)}</div></section>'
 
 
