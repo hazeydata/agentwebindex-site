@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-15T09:24:42+00:00",
+ "generated_at": "2026-12-21T09:22:06+00:00",
  "providers": [
   {
    "provider": "exa",
    "status": "ok",
    "http": 200,
-   "n_prices": 30,
+   "n_prices": 29,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "tavily",
@@ -15,7 +15,7 @@
    "http": 200,
    "n_prices": 3,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "brave",
@@ -29,7 +29,7 @@
    "provider": "linkup",
    "status": "ok",
    "http": 200,
-   "n_prices": 6,
+   "n_prices": 9,
    "error": null,
    "changed": false
   },
@@ -63,7 +63,7 @@
    "http": 200,
    "n_prices": 0,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "brightdata",
@@ -77,7 +77,7 @@
    "provider": "apify",
    "status": "ok",
    "http": 200,
-   "n_prices": 60,
+   "n_prices": 61,
    "error": null,
    "changed": true
   },
@@ -101,9 +101,9 @@
    "provider": "browserbase",
    "status": "ok",
    "http": 200,
-   "n_prices": 25,
+   "n_prices": 26,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "steel",
@@ -125,9 +125,9 @@
    "provider": "tinyfish",
    "status": "ok",
    "http": 200,
-   "n_prices": 11,
+   "n_prices": 26,
    "error": null,
-   "changed": true
+   "changed": false
   }
  ]
 }
