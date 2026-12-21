@@ -466,7 +466,7 @@ APIFY_ALLOW = (
     ("/", "details", r'<details id="every-row"[^>]*>', None, 4),          # Oct 19/20 rows
     ("/methodology/", "div", r'<div[^>]* id="limits"[^>]*>', None, 1),         # "Four providers have rows"
     ("/prices/", "div", r'<div class="row price-row"[^>]*data-provider="apify"[^>]*>', ("div", "price-rows"), 5),
-    ("/providers/apify/", "html", r'<html[^>]*>', None, 58),
+    ("/providers/apify/", "html", r'<html[^>]*>', None, 64),
     ("/providers/", "html", r'<html[^>]*>', None, 2),
     ("/weeks/2026-42/", "html", r'<html[^>]*>', None, 5),
     ("/weeks/2026-43/", "html", r'<html[^>]*>', None, 5),
@@ -477,6 +477,7 @@ APIFY_ALLOW = (
     ("/weeks/2026-49/", "html", r'<html[^>]*>', None, 8),
     ("/weeks/2026-50/", "html", r'<html[^>]*>', None, 8),
     ("/weeks/2026-51/", "html", r'<html[^>]*>', None, 8),
+    ("/weeks/2026-52/", "html", r'<html[^>]*>', None, 8),
 )
 
 

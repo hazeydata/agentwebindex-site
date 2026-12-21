@@ -15,9 +15,9 @@ SITE = "https://agentwebindex.com"
 HOLD = {"context" + "dev"}
 WITHHELD = {("scrape", "brightdata", "scrape_urls", "2026-11-02"), ("search", "firecrawl", "search_evergreen", "2026-11-02")}
 BANNED = {("search", "exa", "search_evergreen", "2026-10-23"), ("search", "tavily", "search_evergreen", "2026-10-23")}
-GOLDEN = {"date": "2026-12-07", "data_pin": "f436d74b", "shown": 61,
-          "providers": {"apify": 14, "tinyfish": 14, "exa": 9, "tavily": 9, "browserless": 9, "firecrawl": 6},
-          "weeks": {"2026-42": 4, "2026-43": 4, "2026-45": 3, "2026-46": 6, "2026-47": 8, "2026-48": 8, "2026-49": 8, "2026-50": 8, "2026-51": 7}}
+GOLDEN = {"date": "2026-12-07", "data_pin": "3c614d70", "shown": 68,
+          "providers": {"apify": 16, "tinyfish": 16, "exa": 10, "tavily": 10, "browserless": 10, "firecrawl": 6},
+          "weeks": {"2026-42": 4, "2026-43": 4, "2026-45": 3, "2026-46": 6, "2026-47": 8, "2026-48": 8, "2026-49": 8, "2026-50": 8, "2026-51": 7, "2026-52": 7}}
 BANNED_WORDS = re.compile(r"(?i)\b(?:rank|ranked|#1|up from|down from|improved|declined|better than|worse than|trend|vs)\b|#1")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -25,7 +25,7 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 LATEST = json.loads((R / "data/benchmarks/latest.json").read_text())
 MAN = json.loads((R / "content/w45-results.json").read_text())
-GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W51-BASE-RUN-001: provider pages and week pages read the pinned W51 regrade file; the home stays on the W50 regrade_file
+GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W51-BASE-RUN-001: provider pages and week pages read the pinned W52 regrade file; the home stays on the W50 regrade_file
 PINS = json.loads((R / "pins.json").read_text())
 PRICING = P.load_pricing(R / "data/_upstream/pricing.yaml")
 DOC = copydoc.load()
@@ -230,35 +230,41 @@ class PagesRegrade(unittest.TestCase):
             self.assertIn(k, w50, k)
             self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w50[k]["passed"]), v(w50[k]["attempted"])), k)
 
-    def test_pages_regrade_is_week_51_and_superset_of_week_50(self):
+    def test_pages_regrade_is_week_52_and_superset_of_weeks_50_and_51(self):
         raw = (R / MAN["pages_regrade_file"]).read_bytes()
+        self.assertEqual(MAN["pages_regrade_file"], "content/w52-tables-regrade.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["pages_regrade_sha256"])
-        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-51.json").read_bytes())
+        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-52.json").read_bytes())
         self.assertEqual(MAN["regrade_file"], "content/w50-tables-regrade.json")
-        w50, w51 = keyed(json.loads((R / MAN["regrade_file"]).read_text())), keyed(json.loads(raw))
-        for k, r in w50.items():
-            self.assertIn(k, w51, k)
-            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w51[k]["passed"]), v(w51[k]["attempted"])), k)
+        w52 = keyed(json.loads(raw))
+        for earlier in (MAN["regrade_file"], "data/benchmarks/staged/latest-2026-51.json"):
+            for k, r in keyed(json.loads((R / earlier).read_text())).items():
+                self.assertIn(k, w52, k)
+                self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w52[k]["passed"]), v(w52[k]["attempted"])), k)
 
-    def test_week_51_firecrawl_not_run(self):
-        self.assertFalse([k for k in keyed(GRADE) if k[1] == "firecrawl" and k[3] == "2026-12-14"])
-        wk = (D / "weeks/2026-51/index.html").read_text()
-        self.assertRegex(wk, r'<li data-copy="not-run"><a href="/providers/firecrawl/">Firecrawl</a>: Not run</li>')
-        run_dates = {"2026-51": ["2026-12-14"]}
+    def test_week_51_and_52_firecrawl_not_run(self):
+        self.assertFalse([k for k in keyed(GRADE) if k[1] == "firecrawl" and k[3] in ("2026-12-14", "2026-12-21")])
+        for w in ("2026-51", "2026-52"):
+            wk = (D / f"weeks/{w}/index.html").read_text()
+            self.assertRegex(wk, r'<li data-copy="not-run"><a href="/providers/firecrawl/">Firecrawl</a>: Not run</li>')
+        run_dates = {"2026-51": ["2026-12-14"], "2026-52": ["2026-12-21"]}
         for x in json.loads((R / "content/week-status.json").read_text())["week_status"]:
             if x["status"] == "not_run":
                 self.assertTrue(any(y.get("provider") == x["provider"] and y.get("run_date") in run_dates[x["week"]] for y in GRADE.get("not_run") or []), x)
-        self.assertNotIn('data-provider="firecrawl"', re.search(r'<section id="rows">.*?</section>', wk, re.S).group(0))
+        for w in ("2026-51", "2026-52"):
+            wk = (D / f"weeks/{w}/index.html").read_text()
+            self.assertNotIn('data-provider="firecrawl"', re.search(r'<section id="rows">.*?</section>', wk, re.S).group(0))
         res = re.search(r'<section id="results">.*?</section>', (D / "providers/firecrawl/index.html").read_text(), re.S).group(0)
-        self.assertNotIn("2026-12-14", res)
-        self.assertNotIn("Dec 14", res)
+        for s in ("2026-12-14", "Dec 14", "2026-12-21", "Dec 21"):
+            self.assertNotIn(s, res)
 
-    def test_weeks_include_2026_50_and_51(self):
+    def test_weeks_include_2026_50_51_and_52(self):
         import pages
         c = type("Ctx", (), {})()
         c.providers, c.content, c.pins, c.latest = PROVIDERS, R / "content", PINS, LATEST
         self.assertIn("2026-50", pages.weeks(c))
         self.assertIn("2026-51", pages.weeks(c))
+        self.assertIn("2026-52", pages.weeks(c))
 
 
 class Cells(unittest.TestCase):
@@ -371,7 +377,7 @@ class Site(unittest.TestCase):
         base = ["/", "/data/", "/disclosures/", "/methodology/", "/newsletter/", "/prices/", "/sponsors/", "/tell-us/"]
         self.assertEqual(sorted(urls), sorted(SITE + p for p in base + new_paths()))
         self.assertEqual(len(urls), 8 + 1 + len(PAGE_IDS) + 1 + len(week_plan()))
-        self.assertEqual(len(urls), 36)   # 35 + /weeks/2026-51/ (AWI-W51-BASE-RUN-001)
+        self.assertEqual(len(urls), 37)   # 36 + /weeks/2026-52/ (AWI-W52-BASE-RUN-001)
         allow = re.findall(r"^Allow: (/\S+)$", (D / "robots.txt").read_text(), re.M)
         self.assertEqual(sorted(allow), sorted(p for p in base + new_paths() if p != "/"))
         for bad in ("/results/", "/newsletter/thanks/"):
@@ -481,8 +487,8 @@ class Site(unittest.TestCase):
                 if path == "/prices/":
                     b = wrap.sub(r"\1", b)
                 if path == "/methodology/":
-                    b, n = re.subn(r"<li>Week 5[01]'s browser-fetch set[^<]*</li>\n?", "", b)
-                    self.assertEqual(n, 2)
+                    b, n = re.subn(r"<li>Week 5[012]'s browser-fetch set[^<]*</li>\n?", "", b)
+                    self.assertEqual(n, 3)
                 self.assertEqual(a, b, path)
             self.assertEqual({k: x for k, x in sha_tree(root / "dist", "data").items() if k != "data/index.html"}, {k: x for k, x in sha_tree(D, "data").items() if k != "data/index.html"})
 
@@ -497,7 +503,7 @@ class Site(unittest.TestCase):
                 trees.append(sha_tree(root / "dist", "providers", "weeks"))
             self.assertEqual(trees[0], trees[1])
             self.assertEqual(trees[0], sha_tree(D, "providers", "weeks"))
-            self.assertEqual(len(trees[0]), 17 + 1 + 9 + 1)
+            self.assertEqual(len(trees[0]), 17 + 1 + 10 + 1)
 
 
 class Guards(unittest.TestCase):
