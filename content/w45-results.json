@@ -1,21 +1,21 @@
 {
- "_doc": "AgentWebIndex week 50 (news_2026-50, run Dec 7, 2026; run ticket AWI-W50-BASE-RUN-001, home ticket AWI-HOME-W50-001). content/w50-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-50.json, sha256 4a69de33…). The site shows rows with run_date 2026-12-07. There is no scrape row and no Bright Data row on the home table. Every number in #latest-week comes from that regrade file, which the provider pages and week pages also read. Never hand-edit.",
- "ticket": "AWI-HOME-W50-001",
- "week": "2026-50",
- "run_date": "2026-12-07",
- "regrade_file": "content/w50-tables-regrade.json",
- "regrade_sha256": "4a69de3372c3b0a4be0e9dedd16ffc3519d1722e3adbd0324aae2bbde379a6d2",
- "regrade_source": "AWI-W50-BASE-RUN-001: python -m awibench.tables at agentwebindex#70 merge c3af224ed71f13392bc1d81b1c9d7376ab1612b5; unfiltered staged/latest-2026-50.json, vendored byte-identical.",
- "regrade_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
+ "_doc": "AgentWebIndex week 52 (news_2026-52, run Dec 21, 2026; run ticket AWI-W52-BASE-RUN-001, home ticket AWI-HOME-W52-001). content/w52-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-52.json, sha256 174dce83…). The site shows rows with run_date 2026-12-21. There is no scrape row and no Bright Data row on the home table. Every number in #latest-week comes from that regrade file, which the provider pages and week pages also read. Never hand-edit.",
+ "ticket": "AWI-HOME-W52-001",
+ "week": "2026-52",
+ "run_date": "2026-12-21",
+ "regrade_file": "content/w52-tables-regrade.json",
+ "regrade_sha256": "174dce83cd44ea5f42017e5f8aefbde7a64814138e270a1299d0afa7a11def39",
+ "regrade_source": "AWI-W52-BASE-RUN-001: python -m awibench.tables at agentwebindex#72 merge c9a6fff35ecfc98eafd28c79d91580631d6b7abd; unfiltered staged/latest-2026-52.json, vendored byte-identical.",
+ "regrade_commit": "c9a6fff35ecfc98eafd28c79d91580631d6b7abd",
  "pages_regrade_file": "content/w52-tables-regrade.json",
  "pages_regrade_sha256": "174dce83cd44ea5f42017e5f8aefbde7a64814138e270a1299d0afa7a11def39",
- "pages_regrade_source": "AWI-W52-BASE-RUN-001: python -m awibench.tables at agentwebindex#72 merge c9a6fff35ecfc98eafd28c79d91580631d6b7abd; byte-identical to data/benchmarks/staged/latest-2026-52.json. Used only by the provider pages and week pages (pages.py); the home latest-week section stays on regrade_file (Week 50).",
- "run_logs_commit": "c3af224ed71f13392bc1d81b1c9d7376ab1612b5",
- "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/70",
+ "pages_regrade_source": "AWI-W52-BASE-RUN-001: python -m awibench.tables at agentwebindex#72 merge c9a6fff35ecfc98eafd28c79d91580631d6b7abd; byte-identical to data/benchmarks/staged/latest-2026-52.json. Same file as regrade_file: the home latest-week section and the provider pages and week pages (pages.py) all read Week 52.",
+ "run_logs_commit": "c9a6fff35ecfc98eafd28c79d91580631d6b7abd",
+ "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/72",
  "live_not_held": {
   "keenable": "Keenable"
  },
- "live_not_held_note": "Providers that are live (not publish_hold) and must be accounted for in week 50: a provider here with no week-50 regrade row gets the copy line '<Name>: No published score'. Lucille 2 ruling, Nov 2 2026: Keenable is live; AC-4 lifted for Keenable only.",
+ "live_not_held_note": "Providers that are live (not publish_hold) and must be accounted for in week 52: a provider here with no week-52 regrade row gets the copy line '<Name>: No published score'. Lucille 2 ruling, Nov 2 2026: Keenable is live; AC-4 lifted for Keenable only.",
  "extra_names": {
   "tinyfish": "TinyFish"
  },

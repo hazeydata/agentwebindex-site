@@ -23,11 +23,11 @@ sys.path.insert(0, str(R))
 import copydoc  # noqa: E402
 ALTS = copydoc.alt_texts()
 VIEWPORTS = [(390, 844), (720, 900), (1440, 900)]
-# #chart-week50-pass-rate only. 720 SVG smallest font 8.5, viewBox 518.4; min display width for 12px is 12*518.4/8.5=731.86px.
+# #chart-week52-pass-rate only. 720 SVG smallest font 8.5, viewBox 518.4; min display width for 12px is 12*518.4/8.5=731.86px.
 # At >=768, container = viewport - 80 (--pad 40) - 15 (classic scrollbar) = viewport - 95. Switch at 848: 753px with
 # a 15px scrollbar (8.5*753/518.4=12.35px). Keep the 350 variant (full container width) below that. Other figures stay on 768.
-W50_CHART_ID = "chart-week50-pass-rate"
-W50_CHART_720_MIN_VIEWPORT = 848
+W52_CHART_ID = "chart-week52-pass-rate"
+W52_CHART_720_MIN_VIEWPORT = 848
 
 
 class WS:
@@ -698,9 +698,9 @@ def report(errs):
     return 1 if errs else 0
 
 
-def check_w50_pass_rate_chart(cdp, base, errs):
-    """AWI-HOME-W50-001: #chart-week50-pass-rate keeps the 350 variant (full container width) until
-    W50_CHART_720_MIN_VIEWPORT, then shows the 720 variant. Every visible text element is >=12px at 768 and at
+def check_w52_pass_rate_chart(cdp, base, errs):
+    """AWI-HOME-W52-001: #chart-week52-pass-rate keeps the 350 variant (full container width) until
+    W52_CHART_720_MIN_VIEWPORT, then shows the 720 variant. Every visible text element is >=12px at 768 and at
     the breakpoint +/-1px, light and dark. Other figures are not checked here."""
     js = (
         "(() => { const fig = document.getElementById(%s);"
@@ -711,22 +711,22 @@ def check_w50_pass_rate_chart(cdp, base, errs):
         "  return {file: i.dataset.file, display: cs.display, visible: cs.display !== 'none' && r.width > 0 && r.height > 0,"
         "          svgw: svg ? svg.getBoundingClientRect().width : 0, texts};"
         " }); return JSON.stringify(chs); })()"
-    ) % json.dumps(W50_CHART_ID)
+    ) % json.dumps(W52_CHART_ID)
     n = 0
-    widths = (768, W50_CHART_720_MIN_VIEWPORT - 1, W50_CHART_720_MIN_VIEWPORT, W50_CHART_720_MIN_VIEWPORT + 1)
+    widths = (768, W52_CHART_720_MIN_VIEWPORT - 1, W52_CHART_720_MIN_VIEWPORT, W52_CHART_720_MIN_VIEWPORT + 1)
     for w in widths:
         for scheme in ("dark", "light"):
             open_page(cdp, base, "/", w, 900, scheme)
             chs = json.loads(cdp.js(js))
-            tag = f"{W50_CHART_ID} @{w} {scheme}"
+            tag = f"{W52_CHART_ID} @{w} {scheme}"
             vis = [i for i in chs if i["visible"]]
             if len(chs) != 4 or any(i["display"] != "none" for i in chs if not i["visible"]):
                 errs.append(f"{tag}: expected 4 variants with hidden ones display:none, got {[(i['file'], i['display']) for i in chs]}")
             if len(vis) != 1:
                 errs.append(f"{tag}: {len(vis)} visible variants, expected 1")
                 continue
-            size = 720 if w >= W50_CHART_720_MIN_VIEWPORT else 350
-            want = f"awi-week50-pass-rate-{size}-{scheme}.svg"
+            size = 720 if w >= W52_CHART_720_MIN_VIEWPORT else 350
+            want = f"awi-week52-pass-rate-{size}-{scheme}.svg"
             if vis[0]["file"] != want:
                 errs.append(f"{tag}: visible {vis[0]['file']}, expected {want}")
             small = [round(x, 2) for x in vis[0]["texts"] if x < 11.995]
@@ -845,7 +845,7 @@ def main():
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
         n = check_charts(cdp, base, errs)
-        nw50 = check_w50_pass_rate_chart(cdp, base, errs)
+        nw52 = check_w52_pass_rate_chart(cdp, base, errs)
         check_midword_wrap(cdp, base, errs)
         check_tablewrap_fit(cdp, base, errs)
         nf = check_fonts(cdp, base, errs)
@@ -855,7 +855,7 @@ def main():
         nsu = check_signup(cdp, base, errs)
         check_signup_goatcounter(cdp, errs)
         print(f"browser_check: {n} chart/viewport/scheme combinations checked; readability checked on {len(PAGES)} pages x 2 schemes at 390px")
-        print(f"browser_check: W50 pass-rate figure checked at 768 and {W50_CHART_720_MIN_VIEWPORT}-1/{W50_CHART_720_MIN_VIEWPORT}/{W50_CHART_720_MIN_VIEWPORT}+1, light and dark ({nw50} cases)")
+        print(f"browser_check: W52 pass-rate figure checked at 768 and {W52_CHART_720_MIN_VIEWPORT}-1/{W52_CHART_720_MIN_VIEWPORT}/{W52_CHART_720_MIN_VIEWPORT}+1, light and dark ({nw52} cases)")
         print(f"browser_check: one non-title Inter chart text element rendered with Inter (no fallback) in {nf} chart/viewport/scheme cases; id-rename text+geometry equal in {ng}")
         print(f"browser_check: layout (header <= 88px at 390, Methodology grid, hero CTA fold) checked on {nl} page/viewport cases")
         print(f"browser_check: signup form (first screenful, label, Subscribe, honeypot off-screen, contrast, keyboard, aria-live error) checked in {nsu} cases")
