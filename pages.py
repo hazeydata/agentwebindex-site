@@ -195,6 +195,8 @@ def provider_body(ctx, pid):
     if pid == "brightdata":
         d = next(k[3] for k in WITHHELD if k[1] == pid)
         notes = f'<p class="lcopy" data-copy="brightdata-note">{e(c(ctx, PP, "Bright Data note"))} <time datetime="{d}" data-src="withheld_date">{e(render.day_label(d))}</time></p>'
+    if pid == "firecrawl":
+        notes = f'<p class="lcopy" data-copy="firecrawl-note" data-src="copy">{e(c(ctx, PP, "Firecrawl note"))}</p>'
     wk = sorted({m.group(1) for x in provider_rows(ctx, pid) if (m := WEEK_SET.fullmatch(x["key"][2])) and m.group(1) in weeks(ctx)}, reverse=True)
     links = "".join(f'<li><a href="/weeks/{w}/"><span data-src="week">{w}</span></a></li>' for w in wk)
     out = (render.hero(top, notes)

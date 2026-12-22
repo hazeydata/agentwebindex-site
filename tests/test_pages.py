@@ -261,6 +261,31 @@ class PagesRegrade(unittest.TestCase):
         for s in ("2026-12-14", "Dec 14", "2026-12-21", "Dec 21"):
             self.assertNotIn(s, res)
 
+    def test_firecrawl_retirement_note_in_hero_only(self):
+        # AWI-FIRECRAWL-RETIRE-001: the Option 1 notice sits in section.hero of the Firecrawl page only; /methodology/ is unchanged.
+        notice = ("Firecrawl was not run in Week 51 or Week 52 because its plan was cancelled on Dec 14, 2026. "
+                  "Its published results for Weeks 45–50 (Nov 2 – Dec 7, 2026) stay as published below.")
+        page = (D / "providers/firecrawl/index.html").read_text()
+        hero = re.search(r'<section class="hero".*?</section>', page, re.S).group(0)
+        found = re.findall(r'<p class="lcopy" data-copy="firecrawl-note" data-src="copy">(.*?)</p>', hero, re.S)
+        self.assertEqual([html.unescape(x) for x in found], [notice])
+        self.assertEqual(page.count('data-copy="firecrawl-note"'), 1)
+        self.assertEqual(page.count(hero), 1)
+        res = re.search(r'<section id="results">.*?</section>', page, re.S).group(0)
+        self.assertNotIn("firecrawl-note", res)
+        self.assertLess(page.index('data-copy="firecrawl-note"'), page.index('<section id="results">'))
+        self.assertRegex(page, r'<tr class="no-result" data-provider="firecrawl" data-category="scrape"><th scope="row" data-label="Provider">Firecrawl</th><td data-label="Category">scrape</td><td data-label="Result" colspan="9">'
+                         + re.escape(DOC.field("Provider pages", "No result")) + "</td></tr>")
+        self.assertIn(f'>{DOC.field("Provider pages", "Price heading")}</h2>', page)
+        self.assertRegex(page, r'Saved snapshot <time datetime="2026-12-21" data-src="snapshot">2026-12-21</time> · <a href="/data/prices/firecrawl\.json">JSON</a>')
+        meth = (D / "methodology/index.html").read_text()
+        self.assertNotIn("firecrawl-note", meth)
+        self.assertNotIn(notice, meth)
+        self.assertNotIn(html.escape(notice, quote=False), meth)
+        for pid in PAGE_IDS:
+            if pid != "firecrawl":
+                self.assertNotIn("firecrawl-note", (D / f"providers/{pid}/index.html").read_text(), pid)
+
     def test_weeks_include_2026_50_51_and_52(self):
         import pages
         c = type("Ctx", (), {})()

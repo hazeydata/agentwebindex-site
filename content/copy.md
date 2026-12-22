@@ -212,6 +212,7 @@ Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issue
 **No result:** No result
 **Excluded:** Excluded
 **Bright Data note:** No published score. Last complete scrape run:
+**Firecrawl note:** Firecrawl was not run in Week 51 or Week 52 because its plan was cancelled on Dec 14, 2026. Its published results for Weeks 45–50 (Nov 2 – Dec 7, 2026) stay as published below.
 **Price heading:** Price
 **Price last checked:** Last checked
 **Price source link:** Pricing page
