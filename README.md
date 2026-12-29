@@ -111,7 +111,7 @@ newline stays; if AC19 is ever reworded to ignore whitespace-separated closings,
 - Apify allowlist counts (render.APIFY_ALLOW and its copy in tools/trace_w45.py): `/providers/apify/` 58 → 64 and `/weeks/2026-52/` 8. Tests: sitemap 37 URLs; `GOLDEN` gains 2026-52 (7 rows; 68 shown); `tests/numbers_baseline.json` gains `18`, `19`, `2`, `20,`, `28` and `52` on /methodology/.
 
 ## Week 53 staging (AWI-W53-BASE-RUN-001, staged; not deployed)
-- Data pin: `7d7f78a1` (the pushed head of agentwebindex#73, not yet merged; re-pin to the #73 merge sha before any deploy). Staged `latest-2026-53.json`.
+- Data pin: agentwebindex#73 merge `b654b354` (merged to agentwebindex main). Staged `latest-2026-53.json`.
 - The provider pages and week pages read `content/w53-tables-regrade.json` (manifest keys `pages_regrade_file`, `pages_regrade_sha256`, `pages_regrade_source`; byte-identical to `data/benchmarks/staged/latest-2026-53.json`, sha256 `a816b963…`, checked by `pins.check()`). `/weeks/2026-53/` is new (run date 2026-12-29) and carries both flags, `short week (n=5)` and `below minimum (n=5)`.
 - The home `section#latest-week` stays on Week 52 (`regrade_file`, `content/w52-tables-regrade.json`).
 - Firecrawl was not run in W53 (plan cancelled Dec 14). It appears on `/weeks/2026-53/` as "Not run" via `content/week-status.json`, and `test_week_51_52_and_53_firecrawl_not_run` checks it against the regrade's `not_run` list. There are no W53 Firecrawl cells.

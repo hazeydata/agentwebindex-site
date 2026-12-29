@@ -15,7 +15,7 @@ SITE = "https://agentwebindex.com"
 HOLD = {"context" + "dev"}
 WITHHELD = {("scrape", "brightdata", "scrape_urls", "2026-11-02"), ("search", "firecrawl", "search_evergreen", "2026-11-02")}
 BANNED = {("search", "exa", "search_evergreen", "2026-10-23"), ("search", "tavily", "search_evergreen", "2026-10-23")}
-GOLDEN = {"date": "2026-12-07", "data_pin": "7d7f78a1", "shown": 75,
+GOLDEN = {"date": "2026-12-07", "data_pin": "b654b354", "shown": 75,
           "providers": {"apify": 18, "tinyfish": 18, "exa": 11, "tavily": 11, "browserless": 11, "firecrawl": 6},
           "weeks": {"2026-42": 4, "2026-43": 4, "2026-45": 3, "2026-46": 6, "2026-47": 8, "2026-48": 8, "2026-49": 8, "2026-50": 8, "2026-51": 7, "2026-52": 7, "2026-53": 7}}
 BANNED_WORDS = re.compile(r"(?i)\b(?:rank|ranked|#1|up from|down from|improved|declined|better than|worse than|trend|vs)\b|#1")
