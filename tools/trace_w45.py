@@ -152,7 +152,7 @@ APIFY_ALLOW = (
     ("/", "details", {"id": "every-row"}, None, 4),
     ("/methodology/", "div", {"id": "limits"}, None, 1),
     ("/prices/", "div", {"class": "price-row", "data-provider": "apify"}, ("div", "price-rows"), 5),
-    ("/providers/apify/", "html", {}, None, 64),
+    ("/providers/apify/", "html", {}, None, 70),
     ("/providers/", "html", {}, None, 2),
     ("/weeks/2026-42/", "html", {}, None, 5),
     ("/weeks/2026-43/", "html", {}, None, 5),
@@ -164,6 +164,7 @@ APIFY_ALLOW = (
     ("/weeks/2026-50/", "html", {}, None, 8),
     ("/weeks/2026-51/", "html", {}, None, 8),
     ("/weeks/2026-52/", "html", {}, None, 8),
+    ("/weeks/2026-53/", "html", {}, None, 8),
 )
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 

@@ -1,5 +1,5 @@
 {
- "_doc": "AgentWebIndex week 52 (news_2026-52, run Dec 21, 2026; run ticket AWI-W52-BASE-RUN-001, home ticket AWI-HOME-W52-001). content/w52-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-52.json, sha256 174dce83…). The site shows rows with run_date 2026-12-21. There is no scrape row and no Bright Data row on the home table. Every number in #latest-week comes from that regrade file, which the provider pages and week pages also read. Never hand-edit.",
+ "_doc": "AgentWebIndex week 52 (news_2026-52, run Dec 21, 2026; run ticket AWI-W52-BASE-RUN-001, home ticket AWI-HOME-W52-001). content/w52-tables-regrade.json is the byte-identical tables.py output at regrade_commit (data/benchmarks/staged/latest-2026-52.json, sha256 174dce83…). The home #latest-week shows rows with run_date 2026-12-21. There is no scrape row and no Bright Data row on the home table. Every number in #latest-week comes from that regrade file, which the provider pages and week pages do not read (they read pages_regrade_file, Week 53). Never hand-edit.",
  "ticket": "AWI-HOME-W52-001",
  "week": "2026-52",
  "run_date": "2026-12-21",
@@ -7,9 +7,9 @@
  "regrade_sha256": "174dce83cd44ea5f42017e5f8aefbde7a64814138e270a1299d0afa7a11def39",
  "regrade_source": "AWI-W52-BASE-RUN-001: python -m awibench.tables at agentwebindex#72 merge c9a6fff35ecfc98eafd28c79d91580631d6b7abd; unfiltered staged/latest-2026-52.json, vendored byte-identical.",
  "regrade_commit": "c9a6fff35ecfc98eafd28c79d91580631d6b7abd",
- "pages_regrade_file": "content/w52-tables-regrade.json",
- "pages_regrade_sha256": "174dce83cd44ea5f42017e5f8aefbde7a64814138e270a1299d0afa7a11def39",
- "pages_regrade_source": "AWI-W52-BASE-RUN-001: python -m awibench.tables at agentwebindex#72 merge c9a6fff35ecfc98eafd28c79d91580631d6b7abd; byte-identical to data/benchmarks/staged/latest-2026-52.json. Same file as regrade_file: the home latest-week section and the provider pages and week pages (pages.py) all read Week 52.",
+ "pages_regrade_file": "content/w53-tables-regrade.json",
+ "pages_regrade_sha256": "a816b963563641d4ba511a598fa224194d33d6cc63212119951422e922d71abc",
+ "pages_regrade_source": "AWI-W53-BASE-RUN-001: python -m awibench.tables at agentwebindex W53 run commit 7d7f78a1432ebf2a572f929d1456dc1b46e5cff8; byte-identical to data/benchmarks/staged/latest-2026-53.json. Used only by the provider pages and week pages (pages.py); the home latest-week section stays on regrade_file (Week 52).",
  "run_logs_commit": "c9a6fff35ecfc98eafd28c79d91580631d6b7abd",
  "run_logs_pr": "https://github.com/hazeydata/agentwebindex/pull/72",
  "live_not_held": {
