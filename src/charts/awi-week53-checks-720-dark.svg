@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-label="Count chart, Week 53 run, Dec 29, 2026. Below our minimum. Treat every row as early. Rows a check or two apart are ties, not rankings. Each circle is one check; filled circles passed and hollow circles did not. Search: Apify 1 of 5, Exa 4 of 5, Tavily 3 of 5, TinyFish 4 of 5. Fetch (browser): Apify 4 of 4, Browserless 4 of 4, TinyFish 3 of 4. Bright Data: No published score. Firecrawl: Not run." xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="287.28pt" viewBox="0 0 518.4 287.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 287.28 
+L 518.4 287.28 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #03070f"/>
+  </g>
+  <g id="axes_1">
+   <g id="key-passed">
+    <defs>
+     <path id="m29f9e5b2cb" d="M 0 4.68 
+C 1.241151 4.68 2.431634 4.186886 3.30926 3.30926 
+C 4.186886 2.431634 4.68 1.241151 4.68 0 
+C 4.68 -1.241151 4.186886 -2.431634 3.30926 -3.30926 
+C 2.431634 -4.186886 1.241151 -4.68 0 -4.68 
+C -1.241151 -4.68 -2.431634 -4.186886 -3.30926 -3.30926 
+C -4.186886 -2.431634 -4.68 -1.241151 -4.68 0 
+C -4.68 1.241151 -4.186886 2.431634 -3.30926 3.30926 
+C -2.431634 4.186886 -1.241151 4.68 0 4.68 
+z
+" style="stroke: #5fc4d6; stroke-width: 1.008"/>
+    </defs>
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="7.92" y="89.28" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="key-not-passed">
+    <defs>
+     <path id="m6a7128441b" d="M 0 4.68 
+C 1.241151 4.68 2.431634 4.186886 3.30926 3.30926 
+C 4.186886 2.431634 4.68 1.241151 4.68 0 
+C 4.68 -1.241151 4.186886 -2.431634 3.30926 -3.30926 
+C 2.431634 -4.186886 1.241151 -4.68 0 -4.68 
+C -1.241151 -4.68 -2.431634 -4.186886 -3.30926 -3.30926 
+C -4.186886 -2.431634 -4.68 -1.241151 -4.68 0 
+C -4.68 1.241151 -4.186886 2.431634 -3.30926 3.30926 
+C -2.431634 4.186886 -1.241151 4.68 0 4.68 
+z
+" style="stroke: #a6b3c2; stroke-width: 1.008"/>
+    </defs>
+    <g>
+     <use xlink:href="#m6a7128441b" x="96.48" y="89.28" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-0-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="79.2" y="134.64" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-0-1-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="97.92" y="134.64" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-0-2-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="116.64" y="134.64" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-0-3-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="135.36" y="134.64" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-0-4-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="154.08" y="134.64" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-1-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="79.2" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-1-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="97.92" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-1-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="116.64" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-1-3-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="135.36" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-1-4-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="154.08" y="158.4" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-2-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="79.2" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-2-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="97.92" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-2-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="116.64" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-2-3-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="135.36" y="182.16" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-2-4-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="154.08" y="182.16" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-3-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="79.2" y="205.92" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-3-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="97.92" y="205.92" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-3-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="116.64" y="205.92" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-3-3-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="135.36" y="205.92" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-search-3-4-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="154.08" y="205.92" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-0-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="351.36" y="134.64" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-0-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="370.08" y="134.64" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-0-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="388.8" y="134.64" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-0-3-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="407.52" y="134.64" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-1-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="351.36" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-1-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="370.08" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-1-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="388.8" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-1-3-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="407.52" y="158.4" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-2-0-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="351.36" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-2-1-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="370.08" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-2-2-passed">
+    <g>
+     <use xlink:href="#m29f9e5b2cb" x="388.8" y="182.16" style="fill: #5fc4d6; stroke: #5fc4d6; stroke-width: 1.008"/>
+    </g>
+   </g>
+   <g id="check-fetch-2-3-notpassed">
+    <g>
+     <use xlink:href="#m6a7128441b" x="407.52" y="182.16" style="fill: #03070f; stroke: #a6b3c2; stroke-width: 1.008"/>
+    </g>
+   </g>
+  </g>
+  <g id="title-0">
+   <text style="font-weight: 600; font-size: 12.24px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="14.532539" transform="rotate(-0 2.88 14.532539)">Week 53 ran only 5 search checks and 4 fetch checks per provider.</text>
+  </g>
+  <g id="subtitle">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="31.746797" transform="rotate(-0 2.88 31.746797)">Passed checks, run of Dec 29, 2026.</text>
+  </g>
+  <g id="caution">
+   <text style="font-weight: 600; font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="51.906797" transform="rotate(-0 2.88 51.906797)">Below our minimum. Treat every row as early.</text>
+  </g>
+  <g id="ties">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="67.026797" transform="rotate(-0 2.88 67.026797)">Rows a check or two apart are ties, not rankings.</text>
+  </g>
+  <g id="key-passed-label">
+   <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #8796a8" x="17.28" y="92.553926" transform="rotate(-0 17.28 92.553926)">Passed check</text>
+  </g>
+  <g id="key-not-passed-label">
+   <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #8796a8" x="105.84" y="92.553926" transform="rotate(-0 105.84 92.553926)">Did not pass</text>
+  </g>
+  <g id="job-search">
+   <text style="font-weight: 600; font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="115.986797" transform="rotate(-0 2.88 115.986797)">Search</text>
+  </g>
+  <g id="provider-search-0">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="138.306797" transform="rotate(-0 2.88 138.306797)">Apify</text>
+  </g>
+  <g id="value-search-0">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="167.04" y="138.306797" transform="rotate(-0 167.04 138.306797)">1 of 5</text>
+  </g>
+  <g id="provider-search-1">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="162.066797" transform="rotate(-0 2.88 162.066797)">Exa</text>
+  </g>
+  <g id="value-search-1">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="167.04" y="162.066797" transform="rotate(-0 167.04 162.066797)">4 of 5</text>
+  </g>
+  <g id="provider-search-2">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="185.826797" transform="rotate(-0 2.88 185.826797)">Tavily</text>
+  </g>
+  <g id="value-search-2">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="167.04" y="185.826797" transform="rotate(-0 167.04 185.826797)">3 of 5</text>
+  </g>
+  <g id="provider-search-3">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="209.586797" transform="rotate(-0 2.88 209.586797)">TinyFish</text>
+  </g>
+  <g id="value-search-3">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="167.04" y="209.586797" transform="rotate(-0 167.04 209.586797)">4 of 5</text>
+  </g>
+  <g id="job-fetch">
+   <text style="font-weight: 600; font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="275.04" y="115.986797" transform="rotate(-0 275.04 115.986797)">Fetch (browser)</text>
+  </g>
+  <g id="provider-fetch-0">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="275.04" y="138.306797" transform="rotate(-0 275.04 138.306797)">Apify</text>
+  </g>
+  <g id="value-fetch-0">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="420.48" y="138.306797" transform="rotate(-0 420.48 138.306797)">4 of 4</text>
+  </g>
+  <g id="provider-fetch-1">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="275.04" y="162.066797" transform="rotate(-0 275.04 162.066797)">Browserless</text>
+  </g>
+  <g id="value-fetch-1">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="420.48" y="162.066797" transform="rotate(-0 420.48 162.066797)">4 of 4</text>
+  </g>
+  <g id="provider-fetch-2">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="275.04" y="185.826797" transform="rotate(-0 275.04 185.826797)">TinyFish</text>
+  </g>
+  <g id="value-fetch-2">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="420.48" y="185.826797" transform="rotate(-0 420.48 185.826797)">3 of 4</text>
+  </g>
+  <g id="unscored-0">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="243.426797" transform="rotate(-0 2.88 243.426797)">Bright Data: No published score</text>
+  </g>
+  <g id="unscored-1">
+   <text style="font-size: 10.08px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #e6edf5" x="2.88" y="259.266797" transform="rotate(-0 2.88 259.266797)">Firecrawl: Not run</text>
+  </g>
+  <g id="source">
+   <text style="font-size: 9px; font-family: 'Inter', sans-serif; text-anchor: start; fill: #8796a8" x="2.88" y="281.913926" transform="rotate(-0 2.88 281.913926)">Source: agentwebindex.com/weeks/2026-53/</text>
+  </g>
+ </g>
+</svg>
