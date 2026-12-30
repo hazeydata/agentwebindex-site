@@ -25,7 +25,7 @@ PROVIDERS = json.loads((R / "data/_upstream/providers.json").read_text())["provi
 NAMES = {p["id"]: p["name"] for p in PROVIDERS}
 LATEST = json.loads((R / "data/benchmarks/latest.json").read_text())
 MAN = json.loads((R / "content/w45-results.json").read_text())
-GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W53-BASE-RUN-001: provider pages and week pages read the pinned W53 regrade file; the home stays on the W52 regrade_file
+GRADE = json.loads((R / MAN["pages_regrade_file"]).read_text())   # AWI-W53-BASE-RUN-001: provider pages and week pages read the pinned W53 regrade file; since AWI-HOME-W53-001 the home regrade_file is the same W53 file
 PINS = json.loads((R / "pins.json").read_text())
 PRICING = P.load_pricing(R / "data/_upstream/pricing.yaml")
 DOC = copydoc.load()
@@ -204,7 +204,7 @@ class Allocation(unittest.TestCase):
                 self.assertNotIn((cells["Category"], r["attrs"]["data-provider"], cells["Set"], cells["Run date"]),
                                  {(c, p, st, render.day_label(d)) for c, p, st, d in WITHHELD}, path)
             self.assertIsNone(re.search(r"69\s*(?:/|of)\s*120", text(s)), path)
-        self.assertEqual(subprocess.run([sys.executable, "tools/check_w52_numbers.py"], cwd=R, capture_output=True).returncode, 0)
+        self.assertEqual(subprocess.run([sys.executable, "tools/check_w53_numbers.py"], cwd=R, capture_output=True).returncode, 0)
 
     def test_ac12_week_attribution(self):
         for w in week_plan():
@@ -220,25 +220,29 @@ class Allocation(unittest.TestCase):
 
 
 class PagesRegrade(unittest.TestCase):
-    """AWI-W53-BASE-RUN-001: the provider pages and the week pages read the Week 53 regrade file (pages_regrade_file); the home latest-week section stays on the Week 52 regrade_file."""
+    """AWI-W53-BASE-RUN-001: the provider pages and the week pages read the Week 53 regrade file (pages_regrade_file); the home latest-week section reads the same Week 53 file (regrade_file, AWI-HOME-W53-001)."""
     def test_pin_and_superset_of_week_50(self):
         raw = (R / MAN["regrade_file"]).read_bytes()
-        self.assertEqual(MAN["regrade_file"], "content/w52-tables-regrade.json")
+        self.assertEqual(MAN["regrade_file"], "content/w53-tables-regrade.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["regrade_sha256"])
-        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-52.json").read_bytes())
-        self.assertEqual((MAN["week"], MAN["run_date"]), ("2026-52", "2026-12-21"))
+        self.assertEqual(MAN["regrade_sha256"], "a816b963563641d4ba511a598fa224194d33d6cc63212119951422e922d71abc")
+        self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-53.json").read_bytes())
+        self.assertEqual((MAN["week"], MAN["run_date"], MAN["ticket"]), ("2026-53", "2026-12-29", "AWI-HOME-W53-001"))
         self.assertEqual(MAN["run_logs_commit"], MAN["regrade_commit"])
-        w50, w52 = keyed(json.loads((R / "data/benchmarks/staged/latest-2026-50.json").read_text())), keyed(json.loads(raw))
+        self.assertEqual(MAN["run_logs_commit"], "b654b354c3568eabf206cef66b04dcd156f11391")
+        self.assertEqual(MAN["run_logs_pr"], "https://github.com/hazeydata/agentwebindex/pull/73")
+        w50, w53 = keyed(json.loads((R / "data/benchmarks/staged/latest-2026-50.json").read_text())), keyed(json.loads(raw))
         for k, r in w50.items():
-            self.assertIn(k, w52, k)
-            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w52[k]["passed"]), v(w52[k]["attempted"])), k)
+            self.assertIn(k, w53, k)
+            self.assertEqual((v(r["passed"]), v(r["attempted"])), (v(w53[k]["passed"]), v(w53[k]["attempted"])), k)
 
     def test_pages_regrade_is_week_53_and_superset_of_weeks_50_51_and_52(self):
         raw = (R / MAN["pages_regrade_file"]).read_bytes()
         self.assertEqual(MAN["pages_regrade_file"], "content/w53-tables-regrade.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), MAN["pages_regrade_sha256"])
         self.assertEqual(raw, (R / "data/benchmarks/staged/latest-2026-53.json").read_bytes())
-        self.assertEqual(MAN["regrade_file"], "content/w52-tables-regrade.json")
+        self.assertEqual(MAN["regrade_file"], MAN["pages_regrade_file"])   # the home and the pages read the same Week 53 file
+        self.assertEqual(MAN["regrade_sha256"], MAN["pages_regrade_sha256"])
         w53 = keyed(json.loads(raw))
         for earlier in ("data/benchmarks/staged/latest-2026-50.json", "data/benchmarks/staged/latest-2026-51.json", "data/benchmarks/staged/latest-2026-52.json"):
             for k, r in keyed(json.loads((R / earlier).read_text())).items():
@@ -263,7 +267,7 @@ class PagesRegrade(unittest.TestCase):
 
     def test_firecrawl_retirement_note_in_hero_only(self):
         # AWI-FIRECRAWL-RETIRE-001: the Option 1 notice sits in section.hero of the Firecrawl page only; /methodology/ is unchanged.
-        notice = ("Firecrawl was not run in Week 51 or Week 52 because its plan was cancelled on Dec 14, 2026. "
+        notice = ("We cancelled our Firecrawl plan on Dec 14, 2026, and stopped running Firecrawl starting in Week 51. "
                   "Its published results for Weeks 45–50 (Nov 2 – Dec 7, 2026) stay as published below.")
         page = (D / "providers/firecrawl/index.html").read_text()
         hero = re.search(r'<section class="hero".*?</section>', page, re.S).group(0)
@@ -564,7 +568,7 @@ class Guards(unittest.TestCase):
         gone = [x for x in base if x not in now]
         latest = ("/", "section", r'<section id="latest-week"[^>]*>', None)
         self.assertEqual(gone, [x for x in base if x[0] == "/prices/" or x[:4] == latest])
-        self.assertEqual([x for x in now if x[:4] == latest], [latest + (30,)])
+        self.assertEqual([x for x in now if x[:4] == latest], [latest + (33,)])
         gone = [x for x in gone if x[:4] != latest]
         self.assertEqual([x[:4] + (x[4] - 1,) for x in now if x[0] == "/prices/"], gone)
         self.assertTrue(all(x[0] in new_paths() or x[0] == "/prices/" for x in now if x not in base and x[:4] != latest))

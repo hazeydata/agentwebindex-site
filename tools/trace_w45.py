@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trace every published week-45 cell on / back to content/w52-tables-regrade.json (AWI-W45-PUBLISH-001).
+"""Trace every published week-45 cell on / back to content/w53-tables-regrade.json (AWI-W45-PUBLISH-001).
 
 Usage: python3 tools/trace_w45.py [dist/index.html] [--evidence PATH/tables-regrade.json] [--json OUT]
 Checks (exit 1 on any failure):
@@ -8,11 +8,11 @@ Checks (exit 1 on any failure):
   3. every cell carries data-src naming the regrade fields of ITS column (fixed map below, not read from render.py),
      and its text equals that field formatted here (own half-up formatters, independent of prices.py);
   4. the Passed link points to the row's own run log at the manifest run_logs_commit;
-  5. no number appears in the section outside a traced cell unless it is in the copy.md "Week 52 results" text;
-  6. Apify ran in week 52, so it may have rows; if it has a manifest-date row the "Apify did not run this week." line must NOT appear;
+  5. no number appears in the section outside a traced cell unless it is in the copy.md "Week 53 results" text;
+  6. Apify ran in week 53, so it may have rows; if it has a manifest-date row the "Apify did not run this week." line must NOT appear;
      there is no extra_rows entry, no scrape row and no Bright Data row, no Bright Data note paragraph, and the Story says "Bright Data: No published score.";
      the Coverage copy states the news-set size, and the Apify, TinyFish fetch and Bright Data note paragraphs are absent;
-  7. each live provider in the manifest's live_not_held with no week-52 regrade row has exactly one '<Name>: No published score' line, and no other ("not run this week" never appears).
+  7. each live provider in the manifest's live_not_held with no week-53 regrade row has exactly one '<Name>: No published score' line, and no other ("not run this week" never appears).
 """
 import hashlib, html, json, re, sys
 from decimal import Decimal, ROUND_HALF_UP
@@ -66,7 +66,7 @@ class Section(HTMLParser):
     """Collects section#latest-week: every data-src element's (src, label, text, hrefs), the row providers, and the full text."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.depth = 0; self.on = False; self.stack = []; self.cells = []; self.text = []; self.untraced = []; self.rows = []; self.fig = 0   # fig: depth inside figure.chart (SVG text is checked by tools/check_w50_numbers.py)
+        self.depth = 0; self.on = False; self.stack = []; self.cells = []; self.text = []; self.untraced = []; self.rows = []; self.fig = 0   # fig: depth inside figure.chart (SVG text is checked by tools/check_w53_numbers.py)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -143,7 +143,7 @@ class Outside(HTMLParser):
 # Kitty t4: the trace's own copy of the Apify allowlist (render.APIFY_ALLOW is the build's). Each entry is
 # (page, tag, required attributes, inside (tag, id) or None, pinned "apify" count inside the container).
 APIFY_ALLOW = (
-    ("/", "section", {"id": "latest-week"}, None, 30),   # Apify ran in W52: whole section: 30 = 6 in visible text (Ran, 3 in Story, 2 table cells) + 4 in row markup (2 data-provider, 2 run-log URLs) + 8 in the 4 wrapper aria-labels (2 each) + 12 in the 4 inlined W52 chart SVGs (3 each)
+    ("/", "section", {"id": "latest-week"}, None, 33),   # Apify ran in W53: whole section: 33 = 5 in visible text (Ran, 2 in Story, 2 table cells) + 4 in row markup (2 data-provider, 2 run-log URLs) + 8 in the 4 wrapper aria-labels (2 each) + 16 in the 4 inlined W53 chart SVGs (4 each: 2 row labels, 2 in the SVG aria-label)
     ("/", "section", {"id": "apify-retest"}, None, 9),
     ("/", "figure", {"id": "chart-pass-rate"}, None, 12),
     ("/", "figure", {"id": "chart-cost"}, None, 8),
@@ -322,7 +322,7 @@ def trace(index_html, evidence=None):
         errs.append(f"ran-this-week {heads.get('provider')!r} != {ran}")
     else:
         ok.append(f"provider (ran this week) = {heads['provider']}")
-    # 'X: No published score' lines: one per live provider (manifest live_not_held) with no week-52 regrade row, derived from the rows
+    # 'X: No published score' lines: one per live provider (manifest live_not_held) with no week-53 regrade row, derived from the rows
     ran_ids = {r["provider"] for _, r in want.values()}
     if man.get("live_not_held") != {"keenable": "Keenable"}:   # Keenable-only ruling (Lucille 2, Nov 2 2026); independent of pins.py
         errs.append(f"manifest live_not_held {man.get('live_not_held')} is not exactly Keenable (Keenable-only ruling)")
@@ -330,13 +330,13 @@ def trace(index_html, evidence=None):
     got_nr = [norm(c["text"]) for c in sec.cells if c["label"] is None and c["src"] == "not_run"]
     full = full_text = norm("".join(sec.text))
     if got_nr != exp_nr:
-        errs.append(f"not-run lines {got_nr} != live providers with no week-52 row {exp_nr}")
+        errs.append(f"not-run lines {got_nr} != live providers with no week-53 row {exp_nr}")
     else:
         for nm in exp_nr:
             if f"{nm}: No published score" not in full:
                 errs.append(f"not-run line for {nm} is not '{nm}: No published score'")
             else:
-                ok.append(f"not_run = {nm} (no week-52 regrade row)")
+                ok.append(f"not_run = {nm} (no week-53 regrade row)")
     # sample clause: a week-45 search_evergreen row whose set_rows is below the full set's size. The total is the set_rows of a
     # regrade row (any week) on the same set_sha with no sample_note, i.e. a full-set run; the row's own sample_note must agree.
     exp_s = []
@@ -371,14 +371,14 @@ def trace(index_html, evidence=None):
         errs.append("source line not worded as copy")
     else:
         ok.append(f"source = agentwebindex {sha[:7]}, {heads['source_date']}")
-    # Apify ran in week 52: no "did not run" line is allowed when it has a manifest-date row (and a false claim fails)
+    # Apify ran in week 53: no "did not run" line is allowed when it has a manifest-date row (and a false claim fails)
     apify_ran = any(r["provider"] == "apify" and r["run_date"] == man["run_date"] for _, r in want.values())
     if apify_ran and re.search(r"Apify did not run this week", full_text):
-        errs.append("section says 'Apify did not run this week.' but Apify has a week-52 row")
+        errs.append("section says 'Apify did not run this week.' but Apify has a week-53 row")
     elif apify_ran:
-        ok.append("Apify has week-52 rows and no 'did not run' line")
+        ok.append("Apify has week-53 rows and no 'did not run' line")
     if extra or any(c == "scrape" for c, _ in want.values()) or "scrape row" in full_text:
-        errs.append("week 52 has no extra_rows entry and no scrape row")
+        errs.append("week 53 has no extra_rows entry and no scrape row")
     else:
         ok.append("no extra_rows entry and no scrape row")
     # Bright Data: never a table row and no note paragraph; the Story says it has no published score
@@ -394,16 +394,20 @@ def trace(index_html, evidence=None):
     for gone in ("Apify search ran the first", "TinyFish passed 10 of 11 fetch checks", "There's no Week 49 Bright Data result", "not run this week"):
         if gone in full_text:
             errs.append(f"removed text still on the page: {gone!r}")
-    # Week 52: the 28-item news set meets the 25 minimum, so no week-level "Below our minimum" text may be in the section.
-    # Only rows carrying a below-minimum flag (Apify search, n=9) may be below it, and they are named by row flag, not by a coverage sentence.
-    ns = lambda r: {int(x) for f in r.get("flags") or [] for x in re.findall(r"below minimum \(n=(\d+)\)", f)}
-    news_below = [n for _, r in want.values() if r["provider"] != "apify" for n in ns(r)]
-    if news_below:
-        errs.append(f"non-Apify rows carry a below-minimum flag {sorted(set(news_below))}; this check expects none for the 28-item set")
-    elif re.search(r"(?i)below our minimum", full_text.replace("below minimum (n=9)", "")):
-        errs.append("week-level 'Below our minimum' text is in the section")
+    # Week 53: all seven rows are below the 25-item minimum (n=5), so the Story must carry the full caution once, and every row must
+    # carry the short-week and below-minimum flags the Story names. The flags are read from the regrade rows, not typed.
+    caution = "Below our minimum. Treat every row as early. Rows a check or two apart are ties, not rankings."
+    flag_sets = {tuple(r.get("flags") or []) for _, r in want.values()}
+    if flag_sets != {("short week (n=5)", "below minimum (n=5)")}:
+        errs.append(f"expected every Week 53 row flagged short week (n=5), below minimum (n=5); got {sorted(flag_sets)}")
+    elif full_text.count(caution) != 1:
+        errs.append(f"the below-minimum caution must appear exactly once in the section text, found {full_text.count(caution)}")
+    elif len(re.findall(r"(?i)below our minimum", full_text)) != 1:
+        errs.append("a separate week-level Coverage line is in the section: the Story carries the only 'Below our minimum' caution")
+    elif "short week (n=5), below minimum (n=5)" not in full_text:
+        errs.append("'short week (n=5), below minimum (n=5)' is not in the section")
     else:
-        ok.append("no week-level 'Below our minimum' text (non-Apify news rows carry no below-minimum flag)")
+        ok.append("the full below-minimum caution is in the Story once, and every row is flagged short week (n=5), below minimum (n=5)")
     # Kitty t3 G6: every built page, outside section#latest-week, must not say "this week" or tie Apify to the current run.
     # Independent of render: an HTMLParser over every built page. "this week" may not appear outside section#latest-week
     # (text, alt/title/aria-label), and "Apify" may appear only in the allowlisted containers above (Kitty t3 G6, t4).
@@ -431,7 +435,7 @@ def _copy_section():
     out, on = [], False
     for line in (R / "content/copy.md").read_text().splitlines():
         if line.startswith("## "):
-            on = line[3:].strip() == "Week 52 results"
+            on = line[3:].strip() == "Week 53 results"
         elif on and not line.startswith("<!--"):
             out.append(line)
     return out

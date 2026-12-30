@@ -57,16 +57,16 @@ Weekly news sets, before the frozen sets, plus Apify and Browserless browser run
 Apify suggested a fairer setup, so on Oct 26 we reran their tools on that week's 21 news items. Their RAG Web Browser search got a longer timeout (240 seconds per request), and we added their Web Fetch tool for reading pages. In one run, Web Fetch passed 19 of 21 and RAG search passed 16 of 21, with no timeouts. That set is short, below our usual minimum of 25 items, so treat these numbers as preliminary. Thanks to Apify for the nudge. My bots and I run this benchmark, and feedback like this makes it better.
 **Caption:** Preliminary: one run per setup on a short 21-item set. No earlier Apify run used these items, so there is no before-and-after comparison.
 
-## Week 52 results
-<!-- Source: AWI-W52-BASE-RUN-001 / AWI-HOME-W52-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-52.json (sha 174dce83, agentwebindex merge c9a6fff3). Same slots as the Week 50 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. -->
-**Title:** Week 52 results
-**Ran:** Ran Dec 21, 2026:
+## Week 53 results
+<!-- Source: AWI-W53-BASE-RUN-001 / AWI-HOME-W53-001 (stage only). Every number is from data/benchmarks/staged/latest-2026-53.json (sha a816b963, agentwebindex merge b654b354) and the live https://agentwebindex.com/weeks/2026-53/ page. Same slots as the Week 52 section; replaces it. The rankings and charts further down stay on the Oct 23, 2026 run. -->
+**Title:** Week 53 results
+**Ran:** Ran Dec 29, 2026:
 **Not run:** No published score
 **Prior run:** Prior run:
-**Story:** Exa passed 25 of 28 news searches, and TinyFish passed 23 of 28. On the fetch side, Browserless read all 20 pages and Apify read 19 of 20. Every row except Apify search is flagged short week (n=28). Apify search ran only 9 of the 28 news rows and passed 2 of 9, flagged short week (n=9), below minimum (n=9). Bright Data: No published score. Firecrawl: Not run.
+**Story:** Below our minimum. Treat every row as early. Rows a check or two apart are ties, not rankings. Every row is flagged short week (n=5), below minimum (n=5). In news search, Exa passed 4 of 5, TinyFish passed 4 of 5, Tavily passed 3 of 5, and Apify passed 1 of 5. On the fetch side, Apify and Browserless each read 4 of 4 pages, and TinyFish read 3 of 4. Bright Data: No published score. Firecrawl: Not run.
 **Comparison:** This week's rows use this week's news items. The rankings further down are still from our Oct 23, 2026 run, on different questions and URLs, so compare rows only within a run.
 **Grading:** We changed how one kind of news check is graded. The details are on the [methodology page](https://agentwebindex.com/methodology/).
-**Week link:** [See every Week 52 row](https://agentwebindex.com/weeks/2026-52/)
+**Week link:** [See every Week 53 row](https://agentwebindex.com/weeks/2026-53/)
 **Source:** Source: tables.py regrade of the {date} run logs (agentwebindex {sha})
 **Failed:** Failed checks stay failed. We do not rerun or drop them, and every pass rate counts every check we attempted.
 **Skipped:** Skipped (terms) means URLs we never called because the provider's terms are unclear for them. They count as neither passed nor failed.
@@ -213,7 +213,7 @@ Questions? [Open an issue](https://github.com/hazeydata/agentwebindex-site/issue
 **No result:** No result
 **Excluded:** Excluded
 **Bright Data note:** No published score. Last complete scrape run:
-**Firecrawl note:** Firecrawl was not run in Week 51 or Week 52 because its plan was cancelled on Dec 14, 2026. Its published results for Weeks 45–50 (Nov 2 – Dec 7, 2026) stay as published below.
+**Firecrawl note:** We cancelled our Firecrawl plan on Dec 14, 2026, and stopped running Firecrawl starting in Week 51. Its published results for Weeks 45–50 (Nov 2 – Dec 7, 2026) stay as published below.
 **Price heading:** Price
 **Price last checked:** Last checked
 **Price source link:** Pricing page
